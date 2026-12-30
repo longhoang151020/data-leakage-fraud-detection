@@ -5,7 +5,7 @@ Nghiên cứu thực nghiệm trên bài toán phát hiện giao dịch gian l�
 | Thư mục | Nội dung |
 |---|---|
 | `01_Bao_cao/` | `Bao_cao_Data_Leakage.pdf` (67 trang) và mã nguồn LaTeX (`LaTeX/`, biên dịch bằng XeLaTeX). `make_tables.py` sinh lại các bảng từ kết quả trong `03_Ma_nguon/` |
-| `02_Thuyet_trinh/` | `Thuyet_trinh_Data_Leakage.pptx` (28 slide, có ghi chú người nói) và `Loi_thuyet_trinh_4_thanh_vien.docx` (lời thoại, phân công 4 người, chuẩn bị hỏi đáp) |
+| `02_Thuyet_trinh/` | `Thuyet_trinh_Data_Leakage.pptx` (28 slide, có ghi chú người nói) |
 | `03_Ma_nguon/` | Mã nguồn mô-đun (`src/`, `run_experiments.py`, `plot_results.py`, `tests/`), dữ liệu gốc và toàn bộ kết quả (`results/`, 16 hình). Xem `README.md` bên trong |
 | `04_Kiem_chung/` | Hướng dẫn kiểm chứng, nhật ký kiểm thử và chạy lại, bảng đối chiếu kết quả, danh sách tài liệu tham khảo có DOI, notebook gốc |
 
