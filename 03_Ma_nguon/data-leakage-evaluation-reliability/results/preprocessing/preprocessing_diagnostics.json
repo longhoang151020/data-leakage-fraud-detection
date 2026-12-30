@@ -1,0 +1,1037 @@
+[
+ {
+  "scenario": "P1",
+  "seed": 13,
+  "feature": "Transaction_Amount",
+  "mean_T": 2976.0829899333244,
+  "mean_TV": 2975.249321485476,
+  "scale_T": 4891.487097391845,
+  "scale_TV": 4900.597938470506
+ },
+ {
+  "scenario": "P1",
+  "seed": 13,
+  "feature": "Time_of_Transaction",
+  "mean_T": 11.510654987580075,
+  "mean_TV": 11.503149895820567,
+  "scale_T": 6.726235084552868,
+  "scale_TV": 6.737681801211667
+ },
+ {
+  "scenario": "P1",
+  "seed": 13,
+  "feature": "Account_Age",
+  "mean_T": 59.988789384233236,
+  "mean_TV": 60.00227969113862,
+  "scale_T": 34.32759074795357,
+  "scale_TV": 34.38541163916068
+ },
+ {
+  "scenario": "P1",
+  "seed": 13,
+  "feature": "Number_of_Transactions_Last_24H",
+  "mean_T": 7.487318603739051,
+  "mean_TV": 7.498786616006863,
+  "scale_T": 4.020327156963863,
+  "scale_TV": 4.017270871071865
+ },
+ {
+  "scenario": "P1",
+  "seed": 13,
+  "feature": "Previous_Fraudulent_Transactions",
+  "mean_T": 1.9916655771996339,
+  "mean_TV": 1.9920823630346856,
+  "scale_T": 1.4135301725717142,
+  "scale_TV": 1.4147892757484748
+ },
+ {
+  "scenario": "P1",
+  "seed": 37,
+  "feature": "Transaction_Amount",
+  "mean_T": 2982.994548633809,
+  "mean_TV": 2974.8970373820325,
+  "scale_T": 4934.9154111820135,
+  "scale_TV": 4900.629426438029
+ },
+ {
+  "scenario": "P1",
+  "seed": 37,
+  "feature": "Time_of_Transaction",
+  "mean_T": 11.44188782847431,
+  "mean_TV": 11.45324181885035,
+  "scale_T": 6.744529691598369,
+  "scale_TV": 6.737520289299184
+ },
+ {
+  "scenario": "P1",
+  "seed": 37,
+  "feature": "Account_Age",
+  "mean_T": 60.148842986011246,
+  "mean_TV": 60.00227969113862,
+  "scale_T": 34.33920323539459,
+  "scale_TV": 34.38541163916068
+ },
+ {
+  "scenario": "P1",
+  "seed": 37,
+  "feature": "Number_of_Transactions_Last_24H",
+  "mean_T": 7.485945875277814,
+  "mean_TV": 7.498786616006863,
+  "scale_T": 4.008509043090871,
+  "scale_TV": 4.017270871071865
+ },
+ {
+  "scenario": "P1",
+  "seed": 37,
+  "feature": "Previous_Fraudulent_Transactions",
+  "mean_T": 1.9966335468688718,
+  "mean_TV": 1.9920823630346856,
+  "scale_T": 1.4157917843022774,
+  "scale_TV": 1.4147892757484748
+ },
+ {
+  "scenario": "P1",
+  "seed": 71,
+  "feature": "Transaction_Amount",
+  "mean_T": 2992.6160242834267,
+  "mean_TV": 2974.798904645177,
+  "scale_T": 4986.413179543059,
+  "scale_TV": 4900.638283984147
+ },
+ {
+  "scenario": "P1",
+  "seed": 71,
+  "feature": "Time_of_Transaction",
+  "mean_T": 11.419779716965715,
+  "mean_TV": 11.45324181885035,
+  "scale_T": 6.732057516265283,
+  "scale_TV": 6.737520289299184
+ },
+ {
+  "scenario": "P1",
+  "seed": 71,
+  "feature": "Account_Age",
+  "mean_T": 60.079190770336965,
+  "mean_TV": 60.00227969113862,
+  "scale_T": 34.40600553692639,
+  "scale_TV": 34.38541163916068
+ },
+ {
+  "scenario": "P1",
+  "seed": 71,
+  "feature": "Number_of_Transactions_Last_24H",
+  "mean_T": 7.510801712586201,
+  "mean_TV": 7.498786616006863,
+  "scale_T": 4.014499979706943,
+  "scale_TV": 4.017270871071865
+ },
+ {
+  "scenario": "P1",
+  "seed": 71,
+  "feature": "Previous_Fraudulent_Transactions",
+  "mean_T": 1.9925809719907182,
+  "mean_TV": 1.9920823630346856,
+  "scale_T": 1.4141825465902995,
+  "scale_TV": 1.4147892757484748
+ },
+ {
+  "scenario": "P1",
+  "seed": 101,
+  "feature": "Transaction_Amount",
+  "mean_T": 2971.872379567292,
+  "mean_TV": 2974.6898406667488,
+  "scale_T": 4897.998133516024,
+  "scale_TV": 4900.648172270961
+ },
+ {
+  "scenario": "P1",
+  "seed": 101,
+  "feature": "Time_of_Transaction",
+  "mean_T": 11.445650042486436,
+  "mean_TV": 11.45324181885035,
+  "scale_T": 6.722179393454622,
+  "scale_TV": 6.737520289299184
+ },
+ {
+  "scenario": "P1",
+  "seed": 101,
+  "feature": "Account_Age",
+  "mean_T": 59.91979867965227,
+  "mean_TV": 60.00227969113862,
+  "scale_T": 34.441215230515205,
+  "scale_TV": 34.38541163916068
+ },
+ {
+  "scenario": "P1",
+  "seed": 101,
+  "feature": "Number_of_Transactions_Last_24H",
+  "mean_T": 7.489443754493758,
+  "mean_TV": 7.498786616006863,
+  "scale_T": 4.0134427130619645,
+  "scale_TV": 4.017270871071865
+ },
+ {
+  "scenario": "P1",
+  "seed": 101,
+  "feature": "Previous_Fraudulent_Transactions",
+  "mean_T": 1.996339630041179,
+  "mean_TV": 1.9920823630346856,
+  "scale_T": 1.4159179069202246,
+  "scale_TV": 1.4147892757484748
+ },
+ {
+  "scenario": "P1",
+  "seed": 131,
+  "feature": "Transaction_Amount",
+  "mean_T": 2945.17805712605,
+  "mean_TV": 2974.780768721657,
+  "scale_T": 4772.110094105153,
+  "scale_TV": 4900.639925061323
+ },
+ {
+  "scenario": "P1",
+  "seed": 131,
+  "feature": "Time_of_Transaction",
+  "mean_T": 11.413575607045981,
+  "mean_TV": 11.45324181885035,
+  "scale_T": 6.728935855983527,
+  "scale_TV": 6.737520289299184
+ },
+ {
+  "scenario": "P1",
+  "seed": 131,
+  "feature": "Account_Age",
+  "mean_T": 60.0581718356809,
+  "mean_TV": 60.00227969113862,
+  "scale_T": 34.33026115179482,
+  "scale_TV": 34.38541163916068
+ },
+ {
+  "scenario": "P1",
+  "seed": 131,
+  "feature": "Number_of_Transactions_Last_24H",
+  "mean_T": 7.48795712278179,
+  "mean_TV": 7.498786616006863,
+  "scale_T": 4.0127143278576645,
+  "scale_TV": 4.017270871071865
+ },
+ {
+  "scenario": "P1",
+  "seed": 131,
+  "feature": "Previous_Fraudulent_Transactions",
+  "mean_T": 1.9887578025425667,
+  "mean_TV": 1.9920823630346856,
+  "scale_T": 1.416731714917528,
+  "scale_TV": 1.4147892757484748
+ },
+ {
+  "scenario": "P2",
+  "seed": 13,
+  "feature": "Transaction_Amount",
+  "median_T": 2540.59,
+  "median_TV": 2532.7799999999997
+ },
+ {
+  "scenario": "P2",
+  "seed": 13,
+  "feature": "Time_of_Transaction",
+  "median_T": 12.0,
+  "median_TV": 12.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 13,
+  "feature": "Account_Age",
+  "median_T": 60.0,
+  "median_TV": 60.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 13,
+  "feature": "Number_of_Transactions_Last_24H",
+  "median_T": 7.0,
+  "median_TV": 7.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 13,
+  "feature": "Previous_Fraudulent_Transactions",
+  "median_T": 2.0,
+  "median_TV": 2.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 13,
+  "feature": "Transaction_Type",
+  "mode_T": "Bill Payment",
+  "mode_TV": "Bill Payment"
+ },
+ {
+  "scenario": "P2",
+  "seed": 13,
+  "feature": "Device_Used",
+  "mode_T": "Desktop",
+  "mode_TV": "Desktop"
+ },
+ {
+  "scenario": "P2",
+  "seed": 13,
+  "feature": "Location",
+  "mode_T": "Seattle",
+  "mode_TV": "Seattle"
+ },
+ {
+  "scenario": "P2",
+  "seed": 13,
+  "feature": "Payment_Method",
+  "mode_T": "Debit Card",
+  "mode_TV": "UPI"
+ },
+ {
+  "scenario": "P2",
+  "seed": 37,
+  "feature": "Transaction_Amount",
+  "median_T": 2533.5,
+  "median_TV": 2532.7799999999997
+ },
+ {
+  "scenario": "P2",
+  "seed": 37,
+  "feature": "Time_of_Transaction",
+  "median_T": 11.0,
+  "median_TV": 12.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 37,
+  "feature": "Account_Age",
+  "median_T": 60.0,
+  "median_TV": 60.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 37,
+  "feature": "Number_of_Transactions_Last_24H",
+  "median_T": 7.0,
+  "median_TV": 7.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 37,
+  "feature": "Previous_Fraudulent_Transactions",
+  "median_T": 2.0,
+  "median_TV": 2.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 37,
+  "feature": "Transaction_Type",
+  "mode_T": "Bank Transfer",
+  "mode_TV": "Bill Payment"
+ },
+ {
+  "scenario": "P2",
+  "seed": 37,
+  "feature": "Device_Used",
+  "mode_T": "Desktop",
+  "mode_TV": "Desktop"
+ },
+ {
+  "scenario": "P2",
+  "seed": 37,
+  "feature": "Location",
+  "mode_T": "New York",
+  "mode_TV": "Seattle"
+ },
+ {
+  "scenario": "P2",
+  "seed": 37,
+  "feature": "Payment_Method",
+  "mode_T": "UPI",
+  "mode_TV": "UPI"
+ },
+ {
+  "scenario": "P2",
+  "seed": 71,
+  "feature": "Transaction_Amount",
+  "median_T": 2531.525,
+  "median_TV": 2532.7799999999997
+ },
+ {
+  "scenario": "P2",
+  "seed": 71,
+  "feature": "Time_of_Transaction",
+  "median_T": 11.0,
+  "median_TV": 12.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 71,
+  "feature": "Account_Age",
+  "median_T": 60.0,
+  "median_TV": 60.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 71,
+  "feature": "Number_of_Transactions_Last_24H",
+  "median_T": 7.0,
+  "median_TV": 7.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 71,
+  "feature": "Previous_Fraudulent_Transactions",
+  "median_T": 2.0,
+  "median_TV": 2.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 71,
+  "feature": "Transaction_Type",
+  "mode_T": "Bank Transfer",
+  "mode_TV": "Bill Payment"
+ },
+ {
+  "scenario": "P2",
+  "seed": 71,
+  "feature": "Device_Used",
+  "mode_T": "Desktop",
+  "mode_TV": "Desktop"
+ },
+ {
+  "scenario": "P2",
+  "seed": 71,
+  "feature": "Location",
+  "mode_T": "Boston",
+  "mode_TV": "Seattle"
+ },
+ {
+  "scenario": "P2",
+  "seed": 71,
+  "feature": "Payment_Method",
+  "mode_T": "UPI",
+  "mode_TV": "UPI"
+ },
+ {
+  "scenario": "P2",
+  "seed": 101,
+  "feature": "Transaction_Amount",
+  "median_T": 2529.33,
+  "median_TV": 2532.7799999999997
+ },
+ {
+  "scenario": "P2",
+  "seed": 101,
+  "feature": "Time_of_Transaction",
+  "median_T": 11.0,
+  "median_TV": 12.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 101,
+  "feature": "Account_Age",
+  "median_T": 60.0,
+  "median_TV": 60.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 101,
+  "feature": "Number_of_Transactions_Last_24H",
+  "median_T": 7.0,
+  "median_TV": 7.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 101,
+  "feature": "Previous_Fraudulent_Transactions",
+  "median_T": 2.0,
+  "median_TV": 2.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 101,
+  "feature": "Transaction_Type",
+  "mode_T": "Bank Transfer",
+  "mode_TV": "Bill Payment"
+ },
+ {
+  "scenario": "P2",
+  "seed": 101,
+  "feature": "Device_Used",
+  "mode_T": "Desktop",
+  "mode_TV": "Desktop"
+ },
+ {
+  "scenario": "P2",
+  "seed": 101,
+  "feature": "Location",
+  "mode_T": "Chicago",
+  "mode_TV": "Seattle"
+ },
+ {
+  "scenario": "P2",
+  "seed": 101,
+  "feature": "Payment_Method",
+  "mode_T": "UPI",
+  "mode_TV": "UPI"
+ },
+ {
+  "scenario": "P2",
+  "seed": 131,
+  "feature": "Transaction_Amount",
+  "median_T": 2531.16,
+  "median_TV": 2532.7799999999997
+ },
+ {
+  "scenario": "P2",
+  "seed": 131,
+  "feature": "Time_of_Transaction",
+  "median_T": 11.0,
+  "median_TV": 12.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 131,
+  "feature": "Account_Age",
+  "median_T": 60.0,
+  "median_TV": 60.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 131,
+  "feature": "Number_of_Transactions_Last_24H",
+  "median_T": 7.0,
+  "median_TV": 7.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 131,
+  "feature": "Previous_Fraudulent_Transactions",
+  "median_T": 2.0,
+  "median_TV": 2.0
+ },
+ {
+  "scenario": "P2",
+  "seed": 131,
+  "feature": "Transaction_Type",
+  "mode_T": "Bank Transfer",
+  "mode_TV": "Bill Payment"
+ },
+ {
+  "scenario": "P2",
+  "seed": 131,
+  "feature": "Device_Used",
+  "mode_T": "Desktop",
+  "mode_TV": "Desktop"
+ },
+ {
+  "scenario": "P2",
+  "seed": 131,
+  "feature": "Location",
+  "mode_T": "Miami",
+  "mode_TV": "Seattle"
+ },
+ {
+  "scenario": "P2",
+  "seed": 131,
+  "feature": "Payment_Method",
+  "mode_T": "Debit Card",
+  "mode_TV": "UPI"
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "logistic_regression",
+  "seed": 13,
+  "max_abs_diff": 0.0007181090130222723,
+  "mean_abs_diff": 0.00017624842017479768,
+  "label_flips": 28
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "logistic_regression",
+  "seed": 37,
+  "max_abs_diff": 1.3365468629289445e-05,
+  "mean_abs_diff": 3.474182828215117e-06,
+  "label_flips": 0
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "logistic_regression",
+  "seed": 71,
+  "max_abs_diff": 0.00013380722476075135,
+  "mean_abs_diff": 6.156235322850791e-06,
+  "label_flips": 1
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "logistic_regression",
+  "seed": 101,
+  "max_abs_diff": 1.6751392750702365e-05,
+  "mean_abs_diff": 4.1816438830578125e-06,
+  "label_flips": 0
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "logistic_regression",
+  "seed": 131,
+  "max_abs_diff": 0.00020966434901198427,
+  "mean_abs_diff": 5.161921836925167e-05,
+  "label_flips": 6
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "decision_tree",
+  "seed": 13,
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "label_flips": 0
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "decision_tree",
+  "seed": 37,
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "label_flips": 0
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "decision_tree",
+  "seed": 71,
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "label_flips": 0
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "decision_tree",
+  "seed": 101,
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "label_flips": 0
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "decision_tree",
+  "seed": 131,
+  "max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "label_flips": 0
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "random_forest",
+  "seed": 13,
+  "max_abs_diff": 0.010889736164736152,
+  "mean_abs_diff": 0.0004102621368669943,
+  "label_flips": 10
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "random_forest",
+  "seed": 37,
+  "max_abs_diff": 0.012284512510785162,
+  "mean_abs_diff": 0.0003512594916258145,
+  "label_flips": 3
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "random_forest",
+  "seed": 71,
+  "max_abs_diff": 0.010585185185185142,
+  "mean_abs_diff": 0.00043006614920905646,
+  "label_flips": 2
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "random_forest",
+  "seed": 101,
+  "max_abs_diff": 0.012511380428047114,
+  "mean_abs_diff": 0.0003903887596087732,
+  "label_flips": 1
+ },
+ {
+  "scenario": "P1_pred_diff",
+  "model": "random_forest",
+  "seed": 131,
+  "max_abs_diff": 0.012301267281106032,
+  "mean_abs_diff": 0.00046091725501318026,
+  "label_flips": 4
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "logistic_regression",
+  "seed": 13,
+  "max_abs_diff": 0.00979003244479304,
+  "mean_abs_diff": 0.004306166991393766,
+  "label_flips": 641
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "logistic_regression",
+  "seed": 37,
+  "max_abs_diff": 0.02541662546445511,
+  "mean_abs_diff": 0.0025700860046521026,
+  "label_flips": 367
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "logistic_regression",
+  "seed": 71,
+  "max_abs_diff": 0.027268896265652987,
+  "mean_abs_diff": 0.002856783684644537,
+  "label_flips": 408
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "logistic_regression",
+  "seed": 101,
+  "max_abs_diff": 0.051271531695224803,
+  "mean_abs_diff": 0.00506965881704278,
+  "label_flips": 550
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "logistic_regression",
+  "seed": 131,
+  "max_abs_diff": 0.036952455595168465,
+  "mean_abs_diff": 0.004708699776316389,
+  "label_flips": 636
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "decision_tree",
+  "seed": 13,
+  "max_abs_diff": 0.6455156313799282,
+  "mean_abs_diff": 0.0015074762546186601,
+  "label_flips": 22
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "decision_tree",
+  "seed": 37,
+  "max_abs_diff": 0.7783694110721646,
+  "mean_abs_diff": 0.015133632065415535,
+  "label_flips": 175
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "decision_tree",
+  "seed": 71,
+  "max_abs_diff": 0.6209472583295975,
+  "mean_abs_diff": 0.017115847257577626,
+  "label_flips": 247
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "decision_tree",
+  "seed": 101,
+  "max_abs_diff": 0.8282557940891748,
+  "mean_abs_diff": 0.13118792447242433,
+  "label_flips": 4664
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "decision_tree",
+  "seed": 131,
+  "max_abs_diff": 0.7156046803381526,
+  "mean_abs_diff": 0.022060177994402335,
+  "label_flips": 459
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "random_forest",
+  "seed": 13,
+  "max_abs_diff": 0.16809808361610012,
+  "mean_abs_diff": 0.027316020947988285,
+  "label_flips": 192
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "random_forest",
+  "seed": 37,
+  "max_abs_diff": 0.23229592088306156,
+  "mean_abs_diff": 0.02776081542624675,
+  "label_flips": 178
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "random_forest",
+  "seed": 71,
+  "max_abs_diff": 0.2802000218944495,
+  "mean_abs_diff": 0.027534759934100567,
+  "label_flips": 206
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "random_forest",
+  "seed": 101,
+  "max_abs_diff": 0.2512522795170096,
+  "mean_abs_diff": 0.02872913766990291,
+  "label_flips": 225
+ },
+ {
+  "scenario": "P2_pred_diff",
+  "model": "random_forest",
+  "seed": 131,
+  "max_abs_diff": 0.23414956101343132,
+  "mean_abs_diff": 0.029901549379264366,
+  "label_flips": 232
+ },
+ {
+  "scenario": "P3",
+  "seed": 13,
+  "level": "1:10",
+  "n_synthetic_total": 1870,
+  "n_synthetic_in_Tprime": 1410,
+  "n_synthetic_in_Vprime": 460,
+  "V_prevalence": 0.04912246298656731,
+  "Vprime_prevalence": 0.09015855145886105,
+  "Tprime_synthetic_nearest_fraud_in_V": 0.24680851063829787
+ },
+ {
+  "scenario": "P3",
+  "seed": 13,
+  "level": "1:1",
+  "n_synthetic_total": 36779,
+  "n_synthetic_in_Tprime": 27620,
+  "n_synthetic_in_Vprime": 9159,
+  "V_prevalence": 0.04912246298656731,
+  "Vprime_prevalence": 0.4990184936460378,
+  "Tprime_synthetic_nearest_fraud_in_V": 0.24775524981897176
+ },
+ {
+  "scenario": "P3",
+  "seed": 37,
+  "level": "1:10",
+  "n_synthetic_total": 1870,
+  "n_synthetic_in_Tprime": 1404,
+  "n_synthetic_in_Vprime": 466,
+  "V_prevalence": 0.049220511814883815,
+  "Vprime_prevalence": 0.0907641819034224,
+  "Tprime_synthetic_nearest_fraud_in_V": 0.27849002849002846
+ },
+ {
+  "scenario": "P3",
+  "seed": 37,
+  "level": "1:1",
+  "n_synthetic_total": 36779,
+  "n_synthetic_in_Tprime": 27569,
+  "n_synthetic_in_Vprime": 9210,
+  "V_prevalence": 0.049220511814883815,
+  "Vprime_prevalence": 0.5003864186717503,
+  "Tprime_synthetic_nearest_fraud_in_V": 0.2529652870978273
+ },
+ {
+  "scenario": "P3",
+  "seed": 71,
+  "level": "1:10",
+  "n_synthetic_total": 1870,
+  "n_synthetic_in_Tprime": 1413,
+  "n_synthetic_in_Vprime": 457,
+  "V_prevalence": 0.0493233967444597,
+  "Vprime_prevalence": 0.09009854528390428,
+  "Tprime_synthetic_nearest_fraud_in_V": 0.2484076433121019
+ },
+ {
+  "scenario": "P3",
+  "seed": 71,
+  "level": "1:1",
+  "n_synthetic_total": 36779,
+  "n_synthetic_in_Tprime": 27522,
+  "n_synthetic_in_Vprime": 9257,
+  "V_prevalence": 0.0493233967444597,
+  "Vprime_prevalence": 0.5016705217167823,
+  "Tprime_synthetic_nearest_fraud_in_V": 0.2443499745658019
+ },
+ {
+  "scenario": "P3",
+  "seed": 101,
+  "level": "1:10",
+  "n_synthetic_total": 1870,
+  "n_synthetic_in_Tprime": 1386,
+  "n_synthetic_in_Vprime": 484,
+  "V_prevalence": 0.04903402961655389,
+  "Vprime_prevalence": 0.09212620541147833,
+  "Tprime_synthetic_nearest_fraud_in_V": 0.2518037518037518
+ },
+ {
+  "scenario": "P3",
+  "seed": 101,
+  "level": "1:1",
+  "n_synthetic_total": 36779,
+  "n_synthetic_in_Tprime": 27619,
+  "n_synthetic_in_Vprime": 9160,
+  "V_prevalence": 0.04903402961655389,
+  "Vprime_prevalence": 0.4990442733894715,
+  "Tprime_synthetic_nearest_fraud_in_V": 0.24175386509287086
+ },
+ {
+  "scenario": "P3",
+  "seed": 131,
+  "level": "1:10",
+  "n_synthetic_total": 1870,
+  "n_synthetic_in_Tprime": 1414,
+  "n_synthetic_in_Vprime": 456,
+  "V_prevalence": 0.04903883876029816,
+  "Vprime_prevalence": 0.08974840405557642,
+  "Tprime_synthetic_nearest_fraud_in_V": 0.2347949080622348
+ },
+ {
+  "scenario": "P3",
+  "seed": 131,
+  "level": "1:1",
+  "n_synthetic_total": 36779,
+  "n_synthetic_in_Tprime": 27588,
+  "n_synthetic_in_Vprime": 9191,
+  "V_prevalence": 0.04903883876029816,
+  "Vprime_prevalence": 0.4998710476092227,
+  "Tprime_synthetic_nearest_fraud_in_V": 0.25224735392199504
+ },
+ {
+  "scenario": "P6",
+  "seed": 13,
+  "jaccard": 0.6666666666666666,
+  "selected_control": [
+   "Account_Age",
+   "Device_Used_Mobile",
+   "Device_Used_Tablet",
+   "Location_Chicago",
+   "Location_Seattle",
+   "Payment_Method_UPI",
+   "Time_of_Transaction",
+   "Transaction_Type_Bank Transfer",
+   "Transaction_Type_Bill Payment",
+   "Transaction_Type_Online Purchase"
+  ],
+  "selected_contaminated": [
+   "Account_Age",
+   "Device_Used_Mobile",
+   "Device_Used_Tablet",
+   "Location_Chicago",
+   "Location_Seattle",
+   "Number_of_Transactions_Last_24H",
+   "Payment_Method_Debit Card",
+   "Time_of_Transaction",
+   "Transaction_Type_Bank Transfer",
+   "Transaction_Type_Online Purchase"
+  ]
+ },
+ {
+  "scenario": "P6",
+  "seed": 37,
+  "jaccard": 0.3333333333333333,
+  "selected_control": [
+   "Device_Used_Tablet",
+   "Location_Chicago",
+   "Location_Houston",
+   "Location_Los Angeles",
+   "Location_Miami",
+   "Location_New York",
+   "Location_Seattle",
+   "Payment_Method_Debit Card",
+   "Payment_Method_Net Banking",
+   "Time_of_Transaction"
+  ],
+  "selected_contaminated": [
+   "Account_Age",
+   "Device_Used_Mobile",
+   "Device_Used_Tablet",
+   "Location_Chicago",
+   "Location_New York",
+   "Location_Seattle",
+   "Number_of_Transactions_Last_24H",
+   "Time_of_Transaction",
+   "Transaction_Type_Bank Transfer",
+   "Transaction_Type_Online Purchase"
+  ]
+ },
+ {
+  "scenario": "P6",
+  "seed": 71,
+  "jaccard": 0.3333333333333333,
+  "selected_control": [
+   "Device_Used_Desktop",
+   "Device_Used_Mobile",
+   "Device_Used_Tablet",
+   "Location_Chicago",
+   "Location_San Francisco",
+   "Location_Seattle",
+   "Payment_Method_UPI",
+   "Previous_Fraudulent_Transactions",
+   "Transaction_Type_Bank Transfer",
+   "Transaction_Type_Bill Payment"
+  ],
+  "selected_contaminated": [
+   "Account_Age",
+   "Device_Used_Mobile",
+   "Device_Used_Tablet",
+   "Location_Chicago",
+   "Location_New York",
+   "Location_Seattle",
+   "Number_of_Transactions_Last_24H",
+   "Time_of_Transaction",
+   "Transaction_Type_Bank Transfer",
+   "Transaction_Type_Online Purchase"
+  ]
+ },
+ {
+  "scenario": "P6",
+  "seed": 101,
+  "jaccard": 0.8181818181818182,
+  "selected_control": [
+   "Account_Age",
+   "Device_Used_Mobile",
+   "Device_Used_Tablet",
+   "Location_Chicago",
+   "Location_Miami",
+   "Location_New York",
+   "Location_Seattle",
+   "Time_of_Transaction",
+   "Transaction_Type_Bank Transfer",
+   "Transaction_Type_Online Purchase"
+  ],
+  "selected_contaminated": [
+   "Account_Age",
+   "Device_Used_Mobile",
+   "Device_Used_Tablet",
+   "Location_Chicago",
+   "Location_New York",
+   "Location_Seattle",
+   "Number_of_Transactions_Last_24H",
+   "Time_of_Transaction",
+   "Transaction_Type_Bank Transfer",
+   "Transaction_Type_Online Purchase"
+  ]
+ },
+ {
+  "scenario": "P6",
+  "seed": 131,
+  "jaccard": 0.42857142857142855,
+  "selected_control": [
+   "Device_Used_Mobile",
+   "Device_Used_Tablet",
+   "Location_Chicago",
+   "Location_Houston",
+   "Location_San Francisco",
+   "Location_Seattle",
+   "Time_of_Transaction",
+   "Transaction_Type_Bill Payment",
+   "Transaction_Type_Online Purchase",
+   "Transaction_Type_POS Payment"
+  ],
+  "selected_contaminated": [
+   "Account_Age",
+   "Device_Used_Mobile",
+   "Device_Used_Tablet",
+   "Location_Chicago",
+   "Location_Seattle",
+   "Number_of_Transactions_Last_24H",
+   "Payment_Method_Debit Card",
+   "Time_of_Transaction",
+   "Transaction_Type_Bank Transfer",
+   "Transaction_Type_Online Purchase"
+  ]
+ }
+]

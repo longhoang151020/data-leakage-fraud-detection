@@ -1,0 +1,135 @@
+\chapter{Kết quả Duplicate và User-level Leakage}
+\label{ch:dup}
+
+Chương này trình bày kết quả của D1 (bản sao tự nhiên), U1 (rò rỉ theo người dùng) và D3 (tỷ lệ bản sao). D1 và U1 dùng hai cách chia khác nhau ở hai nhánh, nên $\Dcontam$ chỉ mang tính mô tả; D3 dùng cùng $\Vs$ nên là so sánh ghép cặp. $\Dclean$ luôn ghép cặp vì $\Hs$ là chung.
+
+\section{Đặc điểm của ba cách chia}
+
+Bảng~\ref{tab:chia} cho thấy ba cách chia khác nhau đúng ở điểm cần cô lập. Chia theo \code{Transaction\_ID} không để cặp bản sao nào vắt qua $\Ts/\Vs$, nhưng gần như mọi dòng của $\Vs$ có người dùng xuất hiện trong $\Ts$. Chia ngẫu nhiên theo dòng làm trung bình 319,6 dòng của $\Vs$ (khoảng 3,1\%, trong đó 15,8 dòng gian lận) có bản sao trong $\Ts$.
+
+\begin{table}[htbp]
+\centering
+\caption{Chẩn đoán ba cách chia $\Ts/\Vs$ trong $\Ds$ (trung bình 5 hạt giống).}
+\label{tab:chia}
+\footnotesize
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+\textbf{Cách chia} & \makecell{\textbf{Tỷ lệ gian}\\\textbf{lận $\Vs$ (\%)}} & \makecell{\textbf{Dòng $\Vs$ có}\\\textbf{bản sao trong $\Ts$}} & \makecell{\textbf{...trong đó}\\\textbf{gian lận}} & \makecell{\textbf{Dòng $\Vs$ có người}\\\textbf{dùng trong $\Ts$ (\%)}}\\
+\midrule
+\makecell[l]{Theo \code{User\_ID}\\ (đối chứng U1)} & 4,91 & 0 & 0 & 0\\
+\makecell[l]{Theo \code{Transaction\_ID}\\ (bị nhiễm U1, đối chứng D1)} & 4,92 & 0 & 0 & 99,99\\
+\makecell[l]{Ngẫu nhiên theo dòng\\ (bị nhiễm D1)} & 4,92 & 319,6 & 15,8 & 100\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Kết quả tổng hợp}
+
+\begin{table}[htbp]
+\centering
+\caption{Duplicate/User Leakage — Average Precision. DT$^{g}$, RF$^{g}$: biến thể không giới hạn độ sâu (phân tích phụ, chỉ ở D3).}
+\label{tab:dup_ap}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l l l c c c c c c c}
+\toprule
+\textbf{KB} & \textbf{Mức} & \textbf{MH} & \textbf{Control@$\Vs$} & \textbf{Contam@$\Vs$} & $\bm{\Dcontam}$ & \textbf{Contam@$\Hs$} & $\bm{\Dclean}$ & $\bm{\Gap}$ & \textbf{\#>0}\\
+\midrule
+\tabinput{tables/dup_ap.tex}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{hinh/d_delta_contam_ap.png}
+\caption{$\Dcontam$ (AP) của nhóm Duplicate/User. D1/U1: hai $\Vs$ khác nhau nên chỉ mô tả; D3: cùng $\Vs$ nên ghép cặp.}
+\label{fig:d_delta}
+\end{figure}
+
+\section{D1 — Bản sao tự nhiên khi chia ngẫu nhiên}
+
+\paragraph{Kết quả.} Chỉ RF bị ảnh hưởng: AP tăng $+0{,}036 \pm 0{,}009$, nhất quán 5/5 hạt giống; LR và DT gần như không đổi. $\Dclean \approx 0$.
+
+\paragraph{Nguồn gốc của mức tăng.} Trong nhánh bị nhiễm, nhóm chấm riêng hai tập con của $\Vs$: các dòng có bản sao trong $\Ts$ và phần còn lại (Bảng~\ref{tab:d1}). Với RF, AP chỉ trên các dòng có bản sao đạt 0,993; bỏ các dòng này ra thì AP trở về 0,051. Vậy \emph{toàn bộ} mức tăng $+0{,}036$ đến từ khoảng 320 dòng (3\% của $\Vs$) mà RF đã “thấy” trong lúc huấn luyện.
+
+\begin{table}[htbp]
+\centering
+\caption{D1 — AP của nhánh bị nhiễm trên toàn $\Vs$, trên $\Vs$ bỏ các dòng có bản sao trong $\Ts$, và chỉ trên các dòng đó (trung bình 5 hạt giống).}
+\label{tab:d1}
+\footnotesize
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Mô hình} & \textbf{AP toàn $\Vs$} & \textbf{AP bỏ dòng vắt qua} & \textbf{AP chỉ dòng vắt qua} & \textbf{Chênh lệch do dòng vắt qua}\\
+\midrule
+LR & 0,050 & 0,050 & 0,070 & 0,0000\\
+DT & 0,050 & 0,050 & 0,082 & +0,0004\\
+RF & 0,088 & 0,051 & 0,993 & +0,0365\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{U1 — Rò rỉ theo người dùng}
+
+\paragraph{Kết quả.} Không có hiệu ứng: $\Dcontam$ AP là $-0{,}0015$, $-0{,}0011$, $+0{,}0015$ với LR, DT, RF, dấu không nhất quán giữa các hạt giống.
+
+\paragraph{Giải thích.} Kết quả null này đúng như kiểm toán dữ liệu dự báo. Gian lận không tập trung theo người dùng (ICC $\approx 0{,}002$) và các thuộc tính “của người dùng” thay đổi theo từng giao dịch, nên biết các giao dịch khác của cùng một người không giúp gì cho việc dự đoán. Kết quả này gắn với bộ dữ liệu; trên dữ liệu thật có hành vi đặc trưng theo người dùng, U1 có thể lớn, như đã được ghi nhận ở miền ảnh y tế \cite{tampu2022} và dữ liệu connectome \cite{rosenblatt2024}.
+
+\section{D3 — Tỷ lệ bản sao: phân tích theo liều lượng}
+
+\paragraph{Kết quả.} Với RF, $\Dcontam$ AP tăng tuyến tính theo $q$: $+0{,}057$, $+0{,}114$ và $+0{,}227$ lần lượt ở $q = 5\%$, $10\%$ và $20\%$, nhất quán 5/5 hạt giống. LR và DT tăng không quá $+0{,}005$.
+
+\paragraph{Hiệu ứng khu trú ở các dòng bị chép.} Bảng~\ref{tab:d3sub} tách $\Vs$ thành $\Vs_{\mathrm{leaked}}$ và $\Vs_{\mathrm{rest}}$. Trên $\Vs_{\mathrm{leaked}}$, RF đạt $\Delta$AP khoảng $+0{,}92$ đến $+0{,}95$, tức gần như ghi nhớ hoàn hảo; trên $\Vs_{\mathrm{rest}}$, $\Delta$AP gần 0. Hai biến thể không giới hạn độ sâu (DT$^{g}$, RF$^{g}$) cũng ghi nhớ hoàn hảo trên $\Vs_{\mathrm{leaked}}$. Tuy vậy, DT$^{g}$ tăng ít hơn RF trên toàn $\Vs$, vì nó cũng gán điểm 1,0 cho rất nhiều dòng khác (overfit), làm loãng tác động lên xếp hạng.
+
+\begin{table}[htbp]
+\centering
+\caption{D3 — Chênh lệch (bị nhiễm $-$ đối chứng) trên các dòng $\Vs$ bị chép ($\Vs_{\mathrm{leaked}}$), phần còn lại ($\Vs_{\mathrm{rest}}$) và toàn $\Vs$ (trung bình 5 hạt giống).}
+\label{tab:d3sub}
+\small
+\begin{tabular}{l l c c c c}
+\toprule
+& & \multicolumn{2}{c}{$\Vs_{\mathrm{leaked}}$} & $\Vs_{\mathrm{rest}}$ & $\Vs$\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-5}\cmidrule(lr){6-6}
+\textbf{Mức} & \textbf{MH} & $\Delta$AP & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$AP\\
+\midrule
+\tabinput{tables/d3_subset.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{hinh/d3_dose_response_ap.png}
+\caption{D3: $\Delta$AP theo tỷ lệ $q$ trên các dòng bị chép (trái) và trên toàn $\Vs$ (phải). Đường nét đứt: biến thể không giới hạn độ sâu.}
+\label{fig:d3}
+\end{figure}
+
+\paragraph{Đối chiếu với dự đoán giải tích.} D3 và D1 có cùng cấu trúc với F3: mô hình “biết trước” nhãn của một tỷ lệ $c$ dòng đánh giá được chọn độc lập với nhãn ($c = q$ ở D3, $c \approx 3{,}1\%$ ở D1). Nếu mô hình ghi nhớ hoàn hảo, công thức~\eqref{eq:apc} dự đoán AP trên $\Vs$. Bảng~\ref{tab:theory_d} cho thấy RF khớp với dự đoán trong khoảng 0,006 AP, còn LR và DT ở mức ngẫu nhiên. Nói cách khác, RF với \code{min\_samples\_leaf=10} hành xử \emph{gần như một bộ ghi nhớ hoàn hảo} đối với bản sao.
+
+\begin{table}[htbp]
+\centering
+\caption{D3/D1 — AP dự đoán dưới giả thiết ghi nhớ hoàn hảo so với AP đo được trên $\Vs$.}
+\label{tab:theory_d}
+\small
+\begin{tabular}{l l c c c c c}
+\toprule
+\textbf{KB} & \textbf{Tham số} & & \textbf{AP giải tích} & \textbf{LR} & \textbf{DT} & \textbf{RF}\\
+\midrule
+\tabinput{tables/theory_d.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Vì sao Random Forest nhạy nhất?}
+
+\begin{itemize}
+\item \textbf{LR} có ranh giới tuyến tính nên không ghi nhớ được từng điểm: $\Delta$AP trên $\Vs_{\mathrm{leaked}}$ không quá 0,015.
+\item \textbf{DT} (lá $\ge 50$): một bản sao chỉ chiếm khoảng 1/50 một lá, nên tín hiệu yếu ($\Delta$AP trên $\Vs_{\mathrm{leaked}}$ khoảng 0,03–0,05).
+\item \textbf{RF} (lá $\ge 10$): mỗi cây được huấn luyện trên một mẫu bootstrap. Xác suất một dòng huấn luyện có mặt trong mẫu bootstrap của một cây xấp xỉ $1 - e^{-1} \approx 63\%$ (Mệnh đề~\ref{md:bootstrap}), nên bản sao rơi vào cùng lá với chính dòng $\Vs$ trong khoảng 63\% số cây. Mỗi lá chỉ đẩy điểm lên một chút, nhưng trung bình trên 200 cây biến điều đó thành một tín hiệu xếp hạng nhất quán. Vì dữ liệu không có tín hiệu thật nào khác, chừng đó đủ để các dòng bị rò đứng đầu bảng xếp hạng.
+\end{itemize}
+
+Nhóm đã kiểm tra thêm: bỏ \code{class\_weight="balanced"} không thay đổi kết quả (RF vẫn đạt $\Delta$AP khoảng 0,94 trên $\Vs_{\mathrm{leaked}}$ ở hạt giống 13 và 37). Vậy hiện tượng \emph{không} do trọng số lớp. Hệ quả thực hành: điều chuẩn \code{min\_samples\_leaf} không đủ để chặn Duplicate Leakage ở mô hình tập hợp; chỉ có tách tập theo nhóm bản sao mới chặn được. Kết quả này phù hợp về hướng với Roth \cite{roth2026}, người ghi nhận hiệu ứng ghi nhớ bản sao tăng theo năng lực mô hình.
+
+\section{Tóm tắt chương}
+
+Bản sao tự nhiên (D1) và bản sao có kiểm soát (D3) chỉ thổi phồng điểm của RF, theo đúng tỷ lệ dòng đánh giá có bản sao trong tập huấn luyện, và khớp với dự đoán của mô hình ghi nhớ hoàn hảo. Rò rỉ theo người dùng (U1) không có hiệu ứng trên bộ dữ liệu này vì không có cụm gian lận theo người dùng. Trong mọi trường hợp, $\Dclean \approx 0$: huấn luyện trên dữ liệu có bản sao của tập đánh giá không làm mô hình tốt hơn trên dữ liệu mới.

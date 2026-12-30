@@ -1,0 +1,2 @@
+# Buộc Overleaf/latexmk biên dịch bằng XeLaTeX (báo cáo dùng fontspec + polyglossia)
+$pdf_mode = 5;

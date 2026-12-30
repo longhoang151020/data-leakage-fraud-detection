@@ -1,0 +1,114 @@
+\chapter{Giới thiệu và định hướng nghiên cứu}
+\label{ch:gioithieu}
+
+\section{Bối cảnh nghiên cứu}
+
+Machine Learning (ML) đang được dùng rộng rãi trong tài chính, y tế, thương mại điện tử và an ninh mạng. Quyết định triển khai một mô hình thường dựa vào một con số: điểm đánh giá trên tập kiểm thử. Con số đó chỉ có nghĩa khi tập kiểm thử đóng vai trò dữ liệu “chưa từng thấy”, tức mô phỏng đúng tình huống mô hình gặp giao dịch mới trong thực tế. Khi điều kiện này bị phá vỡ, điểm đánh giá có thể rất cao trong khi mô hình triển khai lại hoạt động kém.
+
+Hiện tượng thông tin không hợp lệ lọt vào quá trình huấn luyện hoặc đánh giá được gọi là \emph{data leakage} (rò rỉ dữ liệu) \cite{kaufman2012}. Đây không còn là lỗi hiếm gặp: Kapoor và Narayanan ghi nhận rò rỉ dữ liệu ảnh hưởng đến ít nhất 294 bài báo thuộc 17 lĩnh vực và coi đó là một nguyên nhân chính của khủng hoảng tái lập trong khoa học dùng ML \cite{kapoor2023}; Yang và cộng sự ước tính khoảng 30\% trong hơn 100.000 notebook công khai có dấu hiệu rò rỉ \cite{yang2022}.
+
+Bài toán phát hiện giao dịch gian lận là bối cảnh đặc biệt nhạy cảm. Dữ liệu mất cân bằng nặng, nhãn gian lận chỉ có sau một quá trình xác minh \cite{dalpozzolo2018}, và các kỹ thuật như SMOTE, target encoding hay chia dữ liệu ngẫu nhiên được dùng phổ biến \cite{dalpozzolo2014}. Mỗi kỹ thuật đó đều có thể trở thành một đường rò rỉ nếu đặt sai chỗ trong pipeline. Đánh giá sai trong miền này dẫn đến bỏ sót giao dịch gian lận hoặc cảnh báo nhầm giao dịch hợp lệ.
+
+\section{Cơ sở lý thuyết về rò rỉ dữ liệu}
+
+\paragraph{Định nghĩa.} Theo Kaufman và cộng sự \cite{kaufman2012}, rò rỉ là việc đưa vào mô hình thông tin \emph{không hợp lệ}, tức thông tin không có sẵn tại thời điểm dự đoán thực tế. Nguyên tắc đối ứng là \emph{tách biệt học–dự đoán}: mọi thứ mô hình học được, kể cả các thống kê của bước tiền xử lý, phải chỉ đến từ dữ liệu huấn luyện. Báo cáo dùng định nghĩa vận hành sau.
+
+\begin{dinhnghia}[Rò rỉ dữ liệu, định nghĩa vận hành]
+Cho phân hoạch dữ liệu thành tập huấn luyện $\Ts$ và tập đánh giá $\Vs$. Một quy trình ML có \emph{rò rỉ} nếu một đại lượng bất kỳ dùng để huấn luyện hoặc biến đổi dữ liệu (tham số mô hình, thống kê tiền xử lý, tập đặc trưng được chọn, giá trị mã hóa, điểm tổng hợp) phụ thuộc vào đặc trưng $X_{\Vs}$ hoặc nhãn $y_{\Vs}$ của tập đánh giá, hoặc nếu đặc trưng đầu vào chứa thông tin không có sẵn tại thời điểm dự đoán.
+\end{dinhnghia}
+
+\paragraph{Phân loại theo bước pipeline.} Các tổng quan gần đây phân loại rò rỉ theo vị trí xuất hiện trong pipeline \cite{sasse2025,apicella2025}. Báo cáo dùng ba nhóm:
+\begin{itemize}
+\item \textbf{Preprocessing Leakage:} thống kê của bước tiền xử lý (trung bình, độ lệch chuẩn, trung vị, láng giềng của SMOTE, tập đặc trưng được chọn) được học từ dữ liệu có chứa tập đánh giá.
+\item \textbf{Feature Leakage:} đặc trưng đầu vào chứa thông tin về nhãn mà tại thời điểm giao dịch chưa thể biết, ví dụ kết quả điều tra hoặc tỷ lệ gian lận tính từ chính nhãn được đánh giá \cite{kaufman2012,prokhorenkova2018}.
+\item \textbf{Duplicate / Entity Leakage:} bản ghi trùng lặp, gần trùng hoặc cùng một thực thể (người dùng) xuất hiện ở cả hai phía của phân hoạch \cite{barz2020,tampu2022,roberts2017}.
+\end{itemize}
+
+\paragraph{Hai câu hỏi khác nhau.} Rò rỉ có thể gây hại theo hai cách. Thứ nhất, nó làm \emph{điểm đánh giá} sai lệch so với hiệu năng thật (sai ước lượng). Thứ hai, nó có thể làm \emph{bản thân mô hình} khác đi, tốt hơn hoặc xấu hơn khi triển khai. Santos và cộng sự phân biệt rõ hai khái niệm này với SMOTE: \emph{overoptimism} do thủ tục đánh giá và \emph{overfitting} do kỹ thuật lấy mẫu \cite{santos2018}. Thiết kế của báo cáo đo riêng hai đại lượng này (Mục~\ref{sec:daiLuong}).
+
+\section{Tổng quan các nghiên cứu liên quan}
+
+Bảng~\ref{tab:tongquan} tóm tắt các công trình chính, xếp theo nhóm rò rỉ mà báo cáo khảo sát. Phần tổng quan là một \emph{narrative/scoping review} gồm 27 tài liệu; đây không phải systematic review.
+
+\begin{table}[htbp]
+\centering
+\caption{Các nghiên cứu liên quan theo nhóm rò rỉ.}
+\label{tab:tongquan}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.3cm} X}
+\toprule
+\textbf{Nhóm} & \textbf{Tài liệu} & \textbf{Phát hiện chính}\\
+\midrule
+Chuẩn hóa, điền khuyết & \cite{bouke2023}, \cite{sharma2026}, \cite{roth2026} & Pipeline leaky cho độ chính xác cao hơn trên dữ liệu xâm nhập mạng \cite{bouke2023}; hai benchmark gần đây (preprint) đo được hiệu ứng trung bình gần bằng 0 \cite{sharma2026,roth2026}.\\
+Oversampling (SMOTE) & \cite{chawla2002}, \cite{santos2018}, \cite{apicella2025} & Oversampling trước khi chia CV gây kết quả quá lạc quan; cách đúng là chỉ tạo mẫu từ tập huấn luyện \cite{santos2018}.\\
+Chọn đặc trưng có giám sát & \cite{ambroise2002}, \cite{varma2006}, \cite{cawley2010}, \cite{rosenblatt2024} & Chọn đặc trưng ngoài vòng CV có thể cho sai số gần 0 ngay cả trên dữ liệu không có tín hiệu (bối cảnh $p\gg n$); hiệu ứng mạnh hơn khi mẫu nhỏ.\\
+Đặc trưng hậu sự kiện & \cite{kaufman2012}, \cite{dalpozzolo2018} & Biến “không hợp lệ theo thời gian” là nguồn rò rỉ nguy hiểm; nhãn gian lận chỉ có sau xác minh.\\
+Target encoding & \cite{miccibarreca2001}, \cite{prokhorenkova2018}, \cite{pargent2022} & Target statistics tính trên chính mẫu huấn luyện gây \emph{prediction shift}; cross-fitting/điều chuẩn khắc phục được.\\
+Bản sao, thực thể & \cite{allamanis2019}, \cite{barz2020}, \cite{elangovan2021}, \cite{tampu2022}, \cite{roberts2017}, \cite{whalen2022} & Chồng lấn train/test ưu ái mô hình ghi nhớ; chia theo ảnh thay vì theo bệnh nhân thổi phồng accuracy 5–30\%; khuyến nghị block/group CV.\\
+Đánh giá dữ liệu mất cân bằng & \cite{saito2015}, \cite{dalpozzolo2014}, \cite{lones2024} & PR-curve/AP phản ánh lớp thiểu số tốt hơn ROC; giữ tập test tách biệt hoàn toàn.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hai preprint năm 2026 gần nhất với đề tài là benchmark của Sharma \cite{sharma2026} (6 bộ dữ liệu, 600 so sánh cặp) và Roth \cite{roth2026} (2.047 bộ dữ liệu). Cả hai cho thấy target encoding, chọn đặc trưng và bản sao gây thổi phồng, còn chuẩn hóa/điền khuyết gần như không. Tuy nhiên, cả hai dùng dữ liệu bảng tổng quát với ROC-AUC và không xét SMOTE, đặc trưng hậu sự kiện, chia theo người dùng hay dữ liệu gian lận. Vì chưa qua bình duyệt, báo cáo chỉ dùng chúng để đối chiếu.
+
+\section{Khoảng trống nghiên cứu}
+
+Các khoảng trống dưới đây chỉ dựa trên tập tài liệu đã tìm và xác minh; chúng không khẳng định rằng “chưa ai làm” trong toàn bộ tài liệu khoa học.
+
+\begin{description}[leftmargin=1cm,style=nextline]
+\item[G1 -- Thiếu so sánh song song nhiều nhóm rò rỉ trên dữ liệu gian lận.] Benchmark nhiều loại rò rỉ \cite{sharma2026,roth2026} dùng dữ liệu tổng quát và ROC-AUC; nghiên cứu miền gian lận \cite{dalpozzolo2014,dalpozzolo2018} không đo rò rỉ; thiết kế leaky–sạch gần nhất \cite{bouke2023} chỉ xét tiền xử lý trong an ninh mạng.
+\item[G2 -- Thiếu phép đo theo liều lượng.] Rò rỉ do đặc trưng hậu sự kiện mới được mô tả định tính \cite{kaufman2012,dalpozzolo2018}; chưa thấy phép đo mức thổi phồng theo \emph{độ phủ} hoặc \emph{độ nhiễu} của proxy, hay theo tỷ lệ cân bằng của SMOTE trên một holdout sạch.
+\item[G3 -- Ít nghiên cứu tách bạch “ước lượng lạc quan” và “tổng quát hóa thật”.] Phần lớn nghiên cứu báo cáo chênh lệch giữa điểm leaky và điểm sạch, ít nghiên cứu đo đồng thời hiệu năng của chính mô hình bị nhiễm trên một holdout sạch, bất biến, tách theo thực thể.
+\item[G4 -- Tương tác giữa họ mô hình và cơ chế rò rỉ chưa được hệ thống hóa.] Độ nhạy khác nhau giữa thuật toán đã được ghi nhận \cite{bouke2023,roth2026}, nhưng chưa có đối chiếu LR–DT–RF trên từng cơ chế trong cùng một thiết kế.
+\end{description}
+
+\section{Mục tiêu nghiên cứu}
+
+Mục tiêu tổng quát là đo lường, bằng thực nghiệm có đối chứng, mức độ mà các cơ chế rò rỉ dữ liệu làm sai lệch đánh giá và ảnh hưởng đến khả năng tổng quát hóa của các mô hình ML trong bài toán phát hiện gian lận. Cụ thể, đề tài nhằm:
+\begin{enumerate}
+\item kiểm toán bộ dữ liệu và xác định những đặc điểm ảnh hưởng đến thiết kế và diễn giải thực nghiệm;
+\item xây dựng một quy trình đối chứng hợp lệ và một tập kiểm thử sạch bất biến, cùng hệ đại lượng đo tách bạch “thổi phồng điểm” với “thay đổi hiệu năng thật”;
+\item mô phỏng mười cơ chế rò rỉ thuộc ba nhóm và đo tác động của chúng lên ba thuật toán;
+\item giải thích các kết quả bằng phân tích giải tích khi có thể, và đề xuất quy tắc phòng ngừa cho từng cơ chế.
+\end{enumerate}
+
+\section{Câu hỏi nghiên cứu và giả thuyết}
+
+\begin{description}[leftmargin=1.2cm,labelwidth=1cm]
+\item[RQ1.] Mỗi cơ chế rò rỉ làm thay đổi phép đánh giá nội bộ như thế nào so với quy trình hợp lệ?
+\item[RQ2.] Mức độ ảnh hưởng có khác nhau giữa các họ thuật toán (tuyến tính, cây đơn, tập hợp) hay không?
+\item[RQ3.] Điểm đánh giá khi có rò rỉ chênh lệch bao nhiêu so với hiệu năng trên tập kiểm thử độc lập, sạch?
+\item[RQ4.] Những quy tắc phân tách dữ liệu, phạm vi fit và kiểm soát đặc trưng nào ngăn được từng loại rò rỉ?
+\end{description}
+
+Tương ứng là bốn giả thuyết định hướng, được phát biểu trước khi chạy thực nghiệm và có thể bị bác bỏ:
+\begin{description}[leftmargin=1.2cm,labelwidth=1cm]
+\item[H1.] Rò rỉ làm điểm đánh giá khác biệt so với quy trình chuẩn.
+\item[H2.] Mức ảnh hưởng khác nhau giữa các thuật toán.
+\item[H3.] Điểm đánh giá khi có rò rỉ không phản ánh hiệu năng trên dữ liệu sạch.
+\item[H4.] Kiểm soát đúng phạm vi fit, phân tách theo nhóm và tính khả dụng của đặc trưng ngăn được rò rỉ.
+\end{description}
+
+\section{Phạm vi và đối tượng nghiên cứu}
+
+Đối tượng là ba thuật toán học có giám sát cổ điển (LR, DT, RF) với cấu hình cố định, áp dụng cho bài toán phân loại nhị phân giao dịch gian lận. Phạm vi gồm một bộ dữ liệu công khai (Mục~\ref{sec:dulieu}), mười cơ chế rò rỉ với 21 cấu hình, 5 hạt giống ngẫu nhiên cho phân hoạch phát triển và một clean holdout duy nhất. Đề tài không xét Deep Learning, không tối ưu siêu tham số, không xây dựng hệ thống phát hiện gian lận thời gian thực và không tuyên bố hiệu quả của bất kỳ mô hình nào trong triển khai thực tế.
+
+\section{Phương pháp nghiên cứu}
+
+Đề tài kết hợp hai phương pháp. \textbf{Tổng quan tài liệu} có cấu trúc để xác lập khung phân loại, các thiết kế đã được dùng và khoảng trống nghiên cứu. \textbf{Thực nghiệm có đối chứng}: với mỗi cơ chế, nhánh \emph{đối chứng} và nhánh \emph{bị nhiễm} chỉ khác nhau đúng ở một điểm (phạm vi fit, đặc trưng thêm vào, cách chia hoặc bản sao được chép), còn mọi thứ khác (chỉ số dòng, nhãn, cấu hình mô hình, hạt giống) giữ nguyên. Các chênh lệch được tính ghép cặp theo (mô hình, hạt giống) và báo cáo dưới dạng trung bình $\pm$ độ lệch chuẩn qua 5 hạt giống. Bên cạnh đó, nhóm dùng \textbf{phân tích giải tích} để dự đoán độ lớn của một số hiệu ứng và đối chiếu với số đo.
+
+\section{Những đóng góp chính của nghiên cứu}
+
+Các khái niệm, thuật toán và nhiều kết luận định tính thuộc về các công trình được trích dẫn. Đóng góp của đề tài gồm:
+\begin{enumerate}[label=(\roman*)]
+\item một thiết kế đối chứng thống nhất cho mười cơ chế rò rỉ trên cùng dữ liệu, cùng holdout và cùng cấu hình mô hình, đo riêng $\Dcontam$, $\Dclean$ và $\Gap$ (đáp ứng G1, G3);
+\item phép đo theo liều lượng cho đặc trưng hậu sự kiện (độ phủ), proxy nhãn nhiễu (độ nhạy/FPR), SMOTE (tỷ lệ cân bằng) và bản sao (tỷ lệ $q$) (đáp ứng G2);
+\item một công thức giải tích cho AP dưới “ghi nhớ hoàn hảo một tỷ lệ $c$ của tập đánh giá”, khớp với thực nghiệm của ba kịch bản khác nhau (Phụ lục~\ref{pl:toan});
+\item một bản đồ độ nhạy theo thuật toán, cho thấy độ nhạy phụ thuộc \emph{cơ chế} rò rỉ chứ không phụ thuộc riêng thuật toán (đáp ứng G4);
+\item kiểm toán dữ liệu chỉ ra rằng bộ dữ liệu gần như không có tín hiệu, cùng các hệ quả trung thực cho việc diễn giải.
+\end{enumerate}
+
+\section{Cấu trúc của báo cáo}
+
+Chương~\ref{ch:dulieu} mô tả và kiểm toán bộ dữ liệu. Chương~\ref{ch:thietke} trình bày thiết kế thực nghiệm, các đại lượng đo và mười kịch bản rò rỉ. Chương~\ref{ch:pre}, \ref{ch:feature} và \ref{ch:dup} lần lượt trình bày kết quả của ba nhóm Preprocessing, Feature và Duplicate/User. Chương~\ref{ch:ketluan} tổng hợp, trả lời câu hỏi nghiên cứu, đối chiếu với tài liệu, nêu hạn chế và kết luận. Phụ lục~\ref{pl:toan} chứa các chứng minh toán học, Phụ lục~\ref{pl:hieuchinh} ghi nhận các điều chỉnh so với kế hoạch ban đầu, Phụ lục~\ref{pl:taolap} là hồ sơ tái lập.

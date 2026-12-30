@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/rerun
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 4 items
+
+tests/test_leakage_guards.py::test_holdout_is_group_disjoint PASSED      [ 25%]
+tests/test_leakage_guards.py::test_user_split_is_group_disjoint PASSED   [ 50%]
+tests/test_leakage_guards.py::test_tid_split_has_no_crossed_duplicates PASSED [ 75%]
+tests/test_leakage_guards.py::test_control_preprocessor_fits_on_train_only PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_leakage_guards.py::test_control_preprocessor_fits_on_train_only
+  /usr/local/lib/python3.13/site-packages/sklearn/utils/validation.py:2823: UserWarning: X has feature names, but OneHotEncoder was fitted without feature names
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 4 passed, 1 warning in 6.82s =========================

@@ -1,0 +1,140 @@
+\chapter{Kết quả Feature Leakage}
+\label{ch:feature}
+
+Chương này trình bày kết quả của ba kịch bản F2 (proxy nhãn nhiễu), F3 (đặc trưng hậu sự kiện) và F4 (target encoding). Khác với nhóm Preprocessing, ở đây nhánh bị nhiễm và nhánh đối chứng được chấm trên \emph{cùng} $\Vs$, nên $\Dcontam = \DsameV$ là so sánh ghép cặp.
+
+\section{Kết quả tổng hợp}
+
+\begin{table}[htbp]
+\centering
+\caption{Feature Leakage — Average Precision (mốc ngẫu nhiên $\approx 0{,}049$). F2: yếu $(s,f)=(0{,}3;0{,}1)$, vừa $(0{,}6;0{,}05)$, mạnh $(0{,}9;0{,}01)$. F3: độ phủ thanh tra $c$.}
+\label{tab:fea_ap}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l l l c c c c c c c}
+\toprule
+\textbf{KB} & \textbf{Mức} & \textbf{MH} & \textbf{Control@$\Vs$} & \textbf{Contam@$\Vs$} & $\bm{\Dcontam}$ & \textbf{Contam@$\Hs$} & $\bm{\Dclean}$ & $\bm{\Gap}$ & \textbf{\#>0}\\
+\midrule
+\tabinput{tables/fea_ap.tex}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Bảng~\ref{tab:fea_ap} và Hình~\ref{fig:f_delta} cho thấy ba điểm chính. Thứ nhất, F2 và F3 thổi phồng mạnh, nhất quán ở 5/5 hạt giống và tăng đơn điệu theo liều lượng. Thứ hai, F4 chỉ thổi phồng ở biến thể high-cardinality kết hợp với mã hóa naive. Thứ ba, ở mọi cấu hình, AP của mô hình bị nhiễm trên $\Hs$ vẫn ở mức 0,049–0,053.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{hinh/f_delta_contam_ap.png}
+\caption{$\Dcontam$ (AP) của nhóm Feature theo kịch bản và mức.}
+\label{fig:f_delta}
+\end{figure}
+
+\section{F2 — Proxy nhãn nhiễu}
+
+\paragraph{Chất lượng proxy thực tế.} Trên $\Ds$, độ nhạy và FPR thực tế của $z$ khớp với giá trị thiết kế (0,298/0,102; 0,596/0,051; 0,901/0,010). Giá trị tiên đoán dương $P(y{=}1\mid z{=}1)$ lần lượt là 0,13, 0,38 và 0,82; thông tin tương hỗ giữa $z$ và $y$ là 0,007, 0,049 và 0,141 nats.
+
+\paragraph{Kết quả.} Ngay cả proxy yếu (thông tin tương hỗ chỉ 0,007 nats) cũng tạo chênh lệch AP khoảng $+0{,}03$ nhất quán ở 5/5 hạt giống. Với proxy mạnh, AP báo cáo khoảng 0,76, tức tăng $+0{,}71$, trong khi AP trên $\Hs$ vẫn khoảng 0,05.
+
+\paragraph{Tác hại khi triển khai.} Bảng~\ref{tab:deploy} cho thấy F2 không chỉ làm sai ước lượng mà còn \emph{gây hại} ở chỉ số theo ngưỡng. Ở mức vừa và mạnh, F1 của LR trên $\Hs$ rơi từ 0,091 (đối chứng) xuống 0,000: khi $z$ không còn ($z=0$), mô hình đã học “chỉ báo gian lận khi $z=1$” nên gần như không còn dự đoán lớp dương. Ngược lại, F3 không gây tác hại này vì trạng thái “chưa thanh tra” là trạng thái mô hình đã gặp rất nhiều trong lúc huấn luyện.
+
+\section{F3 — Đặc trưng hậu sự kiện}
+
+\paragraph{Kết quả.} AP báo cáo tăng gần tuyến tính theo độ phủ thanh tra: $\Dcontam \approx +0{,}11$, $+0{,}32$, $+0{,}53$, $+0{,}81$ ở độ phủ 10\%, 30\%, 50\%, 80\% (Hình~\ref{fig:f3}). AP khi triển khai, tức trên $\Hs$ nơi giao dịch mới chưa từng được thanh tra, không đổi ở khoảng 0,05. Khoảng lạc quan $\Gap$ đạt $+0{,}82$ ở độ phủ 80\%.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{hinh/f3_dose_response_ap.png}
+\caption{F3: AP báo cáo (trái) tăng theo độ phủ thanh tra, AP khi triển khai trên $\Hs$ (phải) không đổi.}
+\label{fig:f3}
+\end{figure}
+
+\paragraph{Tách “mất đặc trưng” khỏi “khác quần thể”.} Một câu hỏi tự nhiên là liệu chênh lệch giữa $\Vs$ và $\Hs$ có phải do hai tập khác nhau. Tập $\Vs_{\mathrm{deploy}}$ trả lời câu hỏi này: cùng các dòng của $\Vs$ nhưng đặc trưng hậu sự kiện bị che như trên $\Hs$. AP trên $\Vs_{\mathrm{deploy}}$ cũng chỉ khoảng 0,05, trùng với $\Hs$ (Bảng~\ref{tab:deploy}). Vậy toàn bộ khoảng lạc quan đến từ việc \emph{mất đặc trưng} lúc triển khai, không phải từ khác biệt quần thể.
+
+\begin{table}[htbp]
+\centering
+\caption{F2/F3 — AP của mô hình bị nhiễm khi có đặc trưng ($\Vs$), khi đặc trưng bị che ($\Vs_{\mathrm{deploy}}$) và trên $\Hs$; F1 trên $\Hs$ của đối chứng và của mô hình bị nhiễm.}
+\label{tab:deploy}
+\small
+\begin{tabular}{l l l c c c c c}
+\toprule
+& & & \multicolumn{3}{c}{\textbf{AP (mô hình bị nhiễm)}} & \multicolumn{2}{c}{\textbf{F1 trên $\Hs$}}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+\textbf{KB} & \textbf{Mức} & \textbf{MH} & $\Vs$ & $\Vs_{\mathrm{deploy}}$ & $\Hs$ & Đối chứng & Bị nhiễm\\
+\midrule
+\tabinput{tables/fea_deploy.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Đối chiếu với dự đoán giải tích}
+\label{sec:giaitich_f}
+
+Vì dữ liệu không có tín hiệu thật, có thể dự đoán AP của mô hình bị nhiễm hoàn toàn bằng giải tích, giả sử mô hình xếp hạng \emph{chỉ} theo đặc trưng rò rỉ.
+
+\textbf{F3.} Giao dịch được thanh tra chiếm tỷ lệ $c$, chọn độc lập với nhãn. Mô hình đặt các giao dịch gian lận đã thanh tra lên đầu, các giao dịch hợp lệ đã thanh tra xuống cuối, và xếp ngẫu nhiên phần còn lại. Hệ quả~\ref{hq:ghinho} cho
+\begin{equation}
+\label{eq:apc}
+\AP(c) \approx c + \pi(1-c) + \pi c(1-\pi)\ln\!\Bigl(1 + \frac{1-c}{c\,\pi}\Bigr).
+\end{equation}
+
+\textbf{F2.} Mô hình đặt khối $z=1$ lên trước khối $z=0$, xếp ngẫu nhiên trong mỗi khối. Mệnh đề~\ref{md:f2} cho AP xấp xỉ theo $(s, f, \pi)$.
+
+Bảng~\ref{tab:theory_f} cho thấy hai công thức khớp với thực nghiệm. Với LR và RF, sai lệch không quá 0,015 AP; DT thấp hơn dự đoán tối đa 0,027 vì độ sâu giới hạn (8 tầng, lá $\ge 50$) khiến cây không tách hết các giao dịch đã thanh tra. Sự khớp này xác nhận cách diễn giải: mô hình bị nhiễm học \emph{gần như chỉ} đặc trưng rò rỉ, và độ lớn của sự thổi phồng được quyết định bởi \emph{lượng thông tin nhãn} bị rò, không bởi thuật toán.
+
+\begin{table}[htbp]
+\centering
+\caption{AP dự đoán bằng giải tích (với $\pi = 0{,}0491$) so với AP đo được trên $\Vs$ (trung bình 5 hạt giống).}
+\label{tab:theory_f}
+\small
+\begin{tabular}{l l c c c c c}
+\toprule
+\textbf{KB} & \textbf{Tham số} & \textbf{PPV của $z$} & \textbf{AP giải tích} & \textbf{LR} & \textbf{DT} & \textbf{RF}\\
+\midrule
+\tabinput{tables/theory_f.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{F4 — Target encoding}
+
+\paragraph{Low-cardinality: không có hiệu ứng.} Với bốn biến phân loại có 4–8 mức, mỗi mức chứa hàng nghìn dòng; thêm nhãn của $\Vs$ hầu như không đổi tỷ lệ gian lận mỗi mức. $|\Dcontam| \le 0{,}0012$ AP ở cả hai biến thể V-label và naive.
+
+\paragraph{High-cardinality naive: thổi phồng mạnh.} Khi thêm \code{User\_ID} (4.000 mức, trung bình khoảng 13 giao dịch mỗi mức trong $\Ds$) và mã hóa naive, AP tăng $+0{,}10$ đến $+0{,}12$ và ROC-AUC tăng khoảng $+0{,}32$ ở cả ba mô hình, nhất quán 5/5 hạt giống (Bảng~\ref{tab:fea_auc_f4}).
+
+\paragraph{High-cardinality V-label: không ổn định.} AP của LR tăng $+0{,}034 \pm 0{,}038$, của DT và RF gần như không đổi; ROC-AUC của LR dao động $+0{,}09 \pm 0{,}14$. Nguyên nhân nằm ở cách mô hình học trọng số cho cột \code{User\_ID} đã mã hóa:
+\begin{itemize}
+\item Ở đối chứng và V-label, $\Ts$ được mã hóa out-of-fold, nên cột này gần như là nhiễu trên $\Ts$: tương quan với $y_\Ts$ chỉ từ $-0{,}002$ đến $0{,}013$. Mô hình học cho nó một trọng số nhỏ với \emph{dấu ngẫu nhiên}.
+\item Trên $\Vs$, cột này được mã hóa bằng chính nhãn $\Vs$ nên tương quan khoảng $0{,}27$–$0{,}29$ với $y_\Vs$. Tác động lên điểm phụ thuộc dấu trọng số vừa học: khi thì tăng, khi thì giảm.
+\item Ở naive, $\Ts$ cũng được mã hóa không cross-fitting, nên tương quan với $y_\Ts$ cũng khoảng $0{,}28$. Mô hình học cách “tin” cột này, và trên $\Vs$ (cũng bị lộ nhãn) điểm tăng đều.
+\end{itemize}
+Vậy target encoding nguy hiểm nhất khi kết hợp hai lỗi: không cross-fitting trên tập huấn luyện \emph{và} biến có nhiều mức thưa. Cross-fitting trên tập huấn luyện, dù tập đánh giá vẫn bị lộ nhãn, đã chặn được phần lớn tác hại, phù hợp với Prokhorenkova và cộng sự \cite{prokhorenkova2018} và Pargent và cộng sự \cite{pargent2022}.
+
+\begin{table}[htbp]
+\centering
+\caption{F4 — ROC-AUC (mốc ngẫu nhiên 0,5).}
+\label{tab:fea_auc_f4}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l l l c c c c c c c}
+\toprule
+\textbf{KB} & \textbf{Mức} & \textbf{MH} & \textbf{Control@$\Vs$} & \textbf{Contam@$\Vs$} & $\bm{\Dcontam}$ & \textbf{Contam@$\Hs$} & $\bm{\Dclean}$ & $\bm{\Gap}$ & \textbf{\#>0}\\
+\midrule
+\tabinput{tables/fea_auc_f4.tex}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{hinh/f_optimism_ap.png}
+\caption{AP báo cáo khi có Feature Leakage so với hiệu năng thật trên $\Hs$ cho bốn cấu hình tiêu biểu.}
+\label{fig:f_opt}
+\end{figure}
+
+\section{Độ nhạy theo thuật toán}
+
+Với F2 và F3, ba mô hình bị đánh lừa gần như như nhau về AP (chênh lệch giữa mô hình không quá 0,015 ở cùng một mức). Đặc trưng rò rỉ quá mạnh và là nguồn tín hiệu duy nhất, nên mô hình nào cũng khai thác được. Khác biệt chỉ xuất hiện ở chỉ số theo ngưỡng và ở F4 naive, nơi LR nhỉnh hơn một chút về AP.
+
+\section{Tóm tắt chương}
+
+Feature Leakage cho hiệu ứng mạnh, nhất quán và tăng theo liều lượng, đạt $+0{,}82$ AP với đặc trưng hậu sự kiện ở độ phủ 80\%. Độ lớn được dự đoán chính xác bằng giải tích từ lượng thông tin nhãn bị rò. Mô hình bị nhiễm không tốt hơn khi triển khai, và ở F2 còn tệ hơn về F1. Target encoding chỉ nguy hiểm khi biến có nhiều mức và tập huấn luyện không được cross-fitting.

@@ -1,0 +1,317 @@
+[
+ {
+  "scenario": "F2",
+  "seed": 13,
+  "level": "sens=0.3, fpr=0.1",
+  "realized_sensitivity": 0.28784860557768926,
+  "realized_fpr": 0.10031711655967206,
+  "ppv": 0.12933542179458493,
+  "mutual_info_nats": 0.006281380315396427
+ },
+ {
+  "scenario": "F2",
+  "seed": 13,
+  "level": "sens=0.6, fpr=0.05",
+  "realized_sensitivity": 0.5796812749003984,
+  "realized_fpr": 0.04895970299327094,
+  "ppv": 0.38001958863858964,
+  "mutual_info_nats": 0.04728130558891144
+ },
+ {
+  "scenario": "F2",
+  "seed": 13,
+  "level": "sens=0.9, fpr=0.01",
+  "realized_sensitivity": 0.9028884462151394,
+  "realized_fpr": 0.009848660633717483,
+  "ppv": 0.8259681093394078,
+  "mutual_info_nats": 0.141302523818911
+ },
+ {
+  "scenario": "F2",
+  "seed": 37,
+  "level": "sens=0.3, fpr=0.1",
+  "realized_sensitivity": 0.30727091633466136,
+  "realized_fpr": 0.10297264547399902,
+  "ppv": 0.13381045326393406,
+  "mutual_info_nats": 0.00719029886500315
+ },
+ {
+  "scenario": "F2",
+  "seed": 37,
+  "level": "sens=0.6, fpr=0.05",
+  "realized_sensitivity": 0.600597609561753,
+  "realized_fpr": 0.05081599504988785,
+  "ppv": 0.37960339943342775,
+  "mutual_info_nats": 0.049417306467691546
+ },
+ {
+  "scenario": "F2",
+  "seed": 37,
+  "level": "sens=0.9, fpr=0.01",
+  "realized_sensitivity": 0.901394422310757,
+  "realized_fpr": 0.00997756980431588,
+  "ppv": 0.8238507055075103,
+  "mutual_info_nats": 0.14071543469635045
+ },
+ {
+  "scenario": "F2",
+  "seed": 71,
+  "level": "sens=0.3, fpr=0.1",
+  "realized_sensitivity": 0.30378486055776893,
+  "realized_fpr": 0.10356562765875164,
+  "ppv": 0.13183488221309703,
+  "mutual_info_nats": 0.0069198409855623505
+ },
+ {
+  "scenario": "F2",
+  "seed": 71,
+  "level": "sens=0.6, fpr=0.05",
+  "realized_sensitivity": 0.598605577689243,
+  "realized_fpr": 0.05138319540052079,
+  "ppv": 0.37621283255086074,
+  "mutual_info_nats": 0.0488913517331747
+ },
+ {
+  "scenario": "F2",
+  "seed": 71,
+  "level": "sens=0.9, fpr=0.01",
+  "realized_sensitivity": 0.9023904382470119,
+  "realized_fpr": 0.010158042643153634,
+  "ppv": 0.8213961922030825,
+  "mutual_info_nats": 0.14066871895774696
+ },
+ {
+  "scenario": "F2",
+  "seed": 101,
+  "level": "sens=0.3, fpr=0.1",
+  "realized_sensitivity": 0.29830677290836655,
+  "realized_fpr": 0.10047180756439013,
+  "ppv": 0.13322953736654805,
+  "mutual_info_nats": 0.0068901648905699345
+ },
+ {
+  "scenario": "F2",
+  "seed": 101,
+  "level": "sens=0.6, fpr=0.05",
+  "realized_sensitivity": 0.601593625498008,
+  "realized_fpr": 0.051434759068760154,
+  "ppv": 0.3771464252263503,
+  "mutual_info_nats": 0.04929133790469804
+ },
+ {
+  "scenario": "F2",
+  "seed": 101,
+  "level": "sens=0.9, fpr=0.01",
+  "realized_sensitivity": 0.8989043824701195,
+  "realized_fpr": 0.009745533297238766,
+  "ppv": 0.8268437929454878,
+  "mutual_info_nats": 0.14047804568084907
+ },
+ {
+  "scenario": "F2",
+  "seed": 131,
+  "level": "sens=0.3, fpr=0.1",
+  "realized_sensitivity": 0.2908366533864542,
+  "realized_fpr": 0.10005929821847526,
+  "ppv": 0.13079507278835387,
+  "mutual_info_nats": 0.006481806139467763
+ },
+ {
+  "scenario": "F2",
+  "seed": 131,
+  "level": "sens=0.6, fpr=0.05",
+  "realized_sensitivity": 0.598605577689243,
+  "realized_fpr": 0.04983628535334004,
+  "ppv": 0.38341307814992026,
+  "mutual_info_nats": 0.049562097598033816
+ },
+ {
+  "scenario": "F2",
+  "seed": 131,
+  "level": "sens=0.9, fpr=0.01",
+  "realized_sensitivity": 0.8989043824701195,
+  "realized_fpr": 0.009797096965478124,
+  "ppv": 0.8260869565217391,
+  "mutual_info_nats": 0.14039244171867754
+ },
+ {
+  "scenario": "F3",
+  "seed": 13,
+  "level": "coverage=10%",
+  "realized_coverage_DEV": 0.09790415492094619,
+  "train_rows_flagged_fraud": 142
+ },
+ {
+  "scenario": "F3",
+  "seed": 13,
+  "level": "coverage=30%",
+  "realized_coverage_DEV": 0.29878661600686357,
+  "train_rows_flagged_fraud": 425
+ },
+ {
+  "scenario": "F3",
+  "seed": 13,
+  "level": "coverage=50%",
+  "realized_coverage_DEV": 0.4966294889079544,
+  "train_rows_flagged_fraud": 718
+ },
+ {
+  "scenario": "F3",
+  "seed": 13,
+  "level": "coverage=80%",
+  "realized_coverage_DEV": 0.7967397965436941,
+  "train_rows_flagged_fraud": 1198
+ },
+ {
+  "scenario": "F3",
+  "seed": 37,
+  "level": "coverage=10%",
+  "realized_coverage_DEV": 0.10138497364873146,
+  "train_rows_flagged_fraud": 161
+ },
+ {
+  "scenario": "F3",
+  "seed": 37,
+  "level": "coverage=30%",
+  "realized_coverage_DEV": 0.30011030763573965,
+  "train_rows_flagged_fraud": 432
+ },
+ {
+  "scenario": "F3",
+  "seed": 37,
+  "level": "coverage=50%",
+  "realized_coverage_DEV": 0.5031989214364505,
+  "train_rows_flagged_fraud": 709
+ },
+ {
+  "scenario": "F3",
+  "seed": 37,
+  "level": "coverage=80%",
+  "realized_coverage_DEV": 0.8013972300527026,
+  "train_rows_flagged_fraud": 1195
+ },
+ {
+  "scenario": "F3",
+  "seed": 71,
+  "level": "coverage=10%",
+  "realized_coverage_DEV": 0.09812477019242555,
+  "train_rows_flagged_fraud": 146
+ },
+ {
+  "scenario": "F3",
+  "seed": 71,
+  "level": "coverage=30%",
+  "realized_coverage_DEV": 0.29886015443069003,
+  "train_rows_flagged_fraud": 463
+ },
+ {
+  "scenario": "F3",
+  "seed": 71,
+  "level": "coverage=50%",
+  "realized_coverage_DEV": 0.4983453854639049,
+  "train_rows_flagged_fraud": 758
+ },
+ {
+  "scenario": "F3",
+  "seed": 71,
+  "level": "coverage=80%",
+  "realized_coverage_DEV": 0.7992891285696777,
+  "train_rows_flagged_fraud": 1213
+ },
+ {
+  "scenario": "F3",
+  "seed": 101,
+  "level": "coverage=10%",
+  "realized_coverage_DEV": 0.10290476774114475,
+  "train_rows_flagged_fraud": 155
+ },
+ {
+  "scenario": "F3",
+  "seed": 101,
+  "level": "coverage=30%",
+  "realized_coverage_DEV": 0.3056502022306655,
+  "train_rows_flagged_fraud": 447
+ },
+ {
+  "scenario": "F3",
+  "seed": 101,
+  "level": "coverage=50%",
+  "realized_coverage_DEV": 0.5055521509988969,
+  "train_rows_flagged_fraud": 739
+ },
+ {
+  "scenario": "F3",
+  "seed": 101,
+  "level": "coverage=80%",
+  "realized_coverage_DEV": 0.7997303591126363,
+  "train_rows_flagged_fraud": 1190
+ },
+ {
+  "scenario": "F3",
+  "seed": 131,
+  "level": "coverage=10%",
+  "realized_coverage_DEV": 0.10077215345017772,
+  "train_rows_flagged_fraud": 149
+ },
+ {
+  "scenario": "F3",
+  "seed": 131,
+  "level": "coverage=30%",
+  "realized_coverage_DEV": 0.2999632307880868,
+  "train_rows_flagged_fraud": 448
+ },
+ {
+  "scenario": "F3",
+  "seed": 131,
+  "level": "coverage=50%",
+  "realized_coverage_DEV": 0.49886015443069004,
+  "train_rows_flagged_fraud": 762
+ },
+ {
+  "scenario": "F3",
+  "seed": 131,
+  "level": "coverage=80%",
+  "realized_coverage_DEV": 0.8010050251256281,
+  "train_rows_flagged_fraud": 1203
+ },
+ {
+  "scenario": "F4",
+  "seed": 13,
+  "level": "high-card",
+  "corr_encUser_yV_Vlabel": 0.2730491090855442,
+  "corr_encUser_yT_oof": 0.01346976074618657,
+  "corr_encUser_yT_naive": 0.2827701950662035
+ },
+ {
+  "scenario": "F4",
+  "seed": 37,
+  "level": "high-card",
+  "corr_encUser_yV_Vlabel": 0.27581371860295223,
+  "corr_encUser_yT_oof": 0.008406499041325335,
+  "corr_encUser_yT_naive": 0.28188012581339617
+ },
+ {
+  "scenario": "F4",
+  "seed": 71,
+  "level": "high-card",
+  "corr_encUser_yV_Vlabel": 0.28625974920255054,
+  "corr_encUser_yT_oof": -0.0021175121162258967,
+  "corr_encUser_yT_naive": 0.2783825607197638
+ },
+ {
+  "scenario": "F4",
+  "seed": 101,
+  "level": "high-card",
+  "corr_encUser_yV_Vlabel": 0.28184997646730225,
+  "corr_encUser_yT_oof": -0.00012923582314570322,
+  "corr_encUser_yT_naive": 0.27988589885163845
+ },
+ {
+  "scenario": "F4",
+  "seed": 131,
+  "level": "high-card",
+  "corr_encUser_yV_Vlabel": 0.27883621738401576,
+  "corr_encUser_yT_oof": 0.005680595216953177,
+  "corr_encUser_yT_naive": 0.2808854373675343
+ }
+]

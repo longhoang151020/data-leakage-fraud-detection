@@ -1,0 +1,188 @@
+\chapter{Thảo luận, kết luận và hướng phát triển}
+\label{ch:ketluan}
+
+\section{Tổng hợp các kết quả chính}
+
+Bảng~\ref{tab:overview} đặt cả 21 cấu hình cạnh nhau. Hình~\ref{fig:sum_delta} trực quan hóa $\Dcontam$ và Hình~\ref{fig:reported} đối chiếu điểm báo cáo với điểm thật.
+
+\begin{table}[htbp]
+\centering
+\caption{Tổng hợp 21 cấu hình rò rỉ: $\Dcontam$ theo AP và ROC-AUC cho từng mô hình (trung bình 5 hạt giống), $|\Dclean|$ lớn nhất (AP) và $\Gap$ lớn nhất (AP) qua ba mô hình.}
+\label{tab:overview}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l c c c c c c c c}
+\toprule
+& \multicolumn{3}{c}{$\bm{\Dcontam}$ \textbf{AP}} & \multicolumn{3}{c}{$\bm{\Dcontam}$ \textbf{ROC-AUC}} & & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Kịch bản} & LR & DT & RF & LR & DT & RF & \textbf{max $|\Dclean|$} & \textbf{max $\Gap$}\\
+\midrule
+\tabinput{tables/overview.tex}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[p]
+\centering
+\includegraphics[height=0.88\textheight]{hinh/summary_delta_contam_ap.png}
+\caption{$\Dcontam$ (AP) của mọi kịch bản rò rỉ cho ba mô hình chính.}
+\label{fig:sum_delta}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{hinh/summary_reported_vs_true_ap.png}
+\caption{AP báo cáo khi có rò rỉ (trục hoành) so với AP thật trên $\Hs$ (trục tung) cho 63 tổ hợp kịch bản $\times$ mô hình. Đường chấm: điểm báo cáo bằng điểm thật; đường đứt: mốc ngẫu nhiên.}
+\label{fig:reported}
+\end{figure}
+
+\section{Trả lời câu hỏi nghiên cứu}
+
+\paragraph{RQ1 — Rò rỉ làm sai lệch đánh giá đến mức nào?} Mức độ phụ thuộc mạnh vào \emph{cơ chế} (Bảng~\ref{tab:mucdo}). Điểm chung của các cơ chế gây thổi phồng là thông tin rò rỉ \emph{mang nhãn}, trực tiếp (F2, F3, F4) hoặc gián tiếp qua điểm tổng hợp và bản sao (P3, D1, D3). Rò rỉ không dùng nhãn (P1, P2) không tạo khác biệt trên bộ dữ liệu này.
+
+\begin{table}[htbp]
+\centering
+\caption{Phân loại mức độ thổi phồng theo $\Dcontam$ AP.}
+\label{tab:mucdo}
+\small
+\begin{tabularx}{\textwidth}{l X c}
+\toprule
+\textbf{Mức độ} & \textbf{Kịch bản} & $\bm{\Dcontam}$ \textbf{AP}\\
+\midrule
+Rất mạnh & F3 (độ phủ 50–80\%), F2 mạnh, P3 1:1 & $+0{,}5$ đến $+0{,}92$\\
+Mạnh & P3 1:10 (DT, RF), F2 vừa, F3 (10–30\%), F4 high-card naive, D3 $q=10$–$20\%$ (RF) & $+0{,}1$ đến $+0{,}5$\\
+Nhẹ & D1 (RF), D3 $q=5\%$ (RF), F2 yếu, F4 high-card V-label (LR, không ổn định) & $+0{,}03$ đến $+0{,}1$\\
+Không đáng kể & P1, P2, P6, F4 low-card, U1 & $|\Delta| < 0{,}005$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{RQ2 — Có khác nhau giữa các thuật toán không?} Có, nhưng theo \emph{cơ chế} chứ không theo thuật toán đơn thuần (Hình~\ref{fig:heat}):
+\begin{itemize}
+\item Với rò rỉ dạng \textbf{đặc trưng} (F2, F3), ba mô hình bị đánh lừa gần như như nhau vì đặc trưng rò rỉ là nguồn tín hiệu duy nhất, mô hình nào cũng dùng được.
+\item Với rò rỉ dạng \textbf{ghi nhớ điểm lân cận} (P3, D1, D3), RF nhạy nhất, DT ở giữa, LR gần như miễn nhiễm. Mô hình phi tuyến, cục bộ khai thác được bản sao và điểm nội suy; mô hình tuyến tính thì không.
+\item Không thuật toán nào “chống rò rỉ”. RF, vốn thường được xem là ít overfit, lại nhạy nhất với rò rỉ qua bản sao và SMOTE. Trong 15 cấu hình có hiệu ứng rõ (max $\Dcontam > 0{,}01$), RF là mô hình nhạy nhất ở 9 cấu hình, LR ở 6 cấu hình.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{hinh/summary_model_sensitivity_rocauc.png}
+\caption{$\Dcontam$ ROC-AUC theo kịch bản $\times$ mô hình (giá trị âm hiển thị như 0).}
+\label{fig:heat}
+\end{figure}
+
+\paragraph{RQ3 — Ảnh hưởng đến khả năng tổng quát hóa?} Trên $\Hs$, \emph{mọi} mô hình bị nhiễm đều cho AP khoảng 0,05, tức mức ngẫu nhiên. Trong toàn bộ 63 tổ hợp, $\Dclean$ AP trung bình nằm trong khoảng $[-0{,}0016;\ +0{,}0035]$, trong khi $\Gap$ lên tới $+0{,}92$. Điểm trên tập đánh giá bị nhiễm do đó \emph{hoàn toàn không dự báo} được hiệu năng thật (Hình~\ref{fig:reported}). Hơn nữa, rò rỉ có thể \emph{gây hại} khi triển khai: ở F2, F1 của LR trên $\Hs$ rơi từ 0,09 về 0 vì mô hình chờ một đặc trưng không còn tồn tại.
+
+Cần diễn giải thận trọng: $\Dclean \approx 0$ nghĩa là trên bộ dữ liệu này, rò rỉ chủ yếu làm sai \emph{ước lượng} chứ không làm hỏng \emph{mô hình}. Một phần nguyên nhân là mô hình đối chứng đã ở mức ngẫu nhiên nên không còn gì để mất. Trên dữ liệu có tín hiệu thật, các cơ chế như F2 hay SMOTE có thể làm mô hình triển khai tệ đi rõ rệt.
+
+\paragraph{RQ4 — Biện pháp phòng ngừa nào hiệu quả?} Mọi nhánh đối chứng, vốn áp dụng đúng phạm vi fit, cross-fitting và chia theo nhóm, đều cho điểm trên $\Vs$ khớp với điểm trên $\Hs$. Bộ quy tắc cụ thể được trình bày ở Mục~\ref{sec:khuyennghi}.
+
+\section{Kiểm chứng giả thuyết}
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả kiểm chứng bốn giả thuyết.}
+\label{tab:giathuyet}
+\small
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{4cm} X}
+\toprule
+& \textbf{Giả thuyết} & \textbf{Kết quả}\\
+\midrule
+H1 & Rò rỉ làm điểm đánh giá khác biệt so với quy trình chuẩn & \textbf{Ủng hộ một phần}: đúng với 15/21 cấu hình (P3 ×2, F2 ×3, F3 ×4, F4 high-card ×2, D1, D3 ×3; riêng F4 high-card V-label không ổn định); không đúng với P1, P2, P6, F4 low-card ×2, U1.\\
+H2 & Mức ảnh hưởng khác nhau giữa thuật toán & \textbf{Ủng hộ} với rò rỉ dạng ghi nhớ (RF $\gg$ DT $>$ LR); \textbf{không ủng hộ} với rò rỉ dạng đặc trưng (ba mô hình như nhau).\\
+H3 & Điểm khi có rò rỉ không phản ánh hiệu năng trên dữ liệu sạch & \textbf{Ủng hộ mạnh}: $\Dclean \approx 0$ ở mọi tổ hợp, $\Gap$ tới $+0{,}92$.\\
+H4 & Kiểm soát quy trình ngăn được rò rỉ & \textbf{Ủng hộ}: mọi nhánh đối chứng cho điểm trên $\Vs$ khớp với điểm trên $\Hs$.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Đối chiếu với các nghiên cứu trước}
+
+\begin{table}[htbp]
+\centering
+\caption{Đối chiếu kết quả của đề tài với tài liệu ($\Dcontam$ AP theo thứ tự LR / DT / RF).}
+\label{tab:doichieu}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.6cm} X}
+\toprule
+\textbf{Kịch bản} & \textbf{Kết quả đề tài} & \textbf{Tài liệu} & \textbf{Nhận xét}\\
+\midrule
+P1 Scaler & $\approx 0$ & $\approx 0$ \cite{sharma2026,roth2026} & Nhất quán.\\
+P2 Imputation & $|\Delta| \le 0{,}001$ & $\approx 0$ \cite{sharma2026} & Nhất quán.\\
+P3 SMOTE 1:1 & $+0{,}50$ / $+0{,}88$ / $+0{,}92$ & Quá lạc quan \cite{santos2018} & Nhất quán; mức độ phụ thuộc mô hình và tỷ lệ cân bằng.\\
+P6 Feature sel. & $\le +0{,}0034$ & Thổi phồng \cite{ambroise2002,varma2006,sharma2026} & Khác biệt. Giả thuyết: ít đặc trưng và mẫu lớn, trong khi tài liệu ở bối cảnh $p \gg n$ hoặc mẫu nhỏ \cite{rosenblatt2024}.\\
+F2/F3 & F3: $+0{,}12 \to +0{,}82$ theo độ phủ & Định tính \cite{kaufman2012,dalpozzolo2018} & Bổ sung bằng chứng định lượng theo liều lượng.\\
+F4 & Low-card $\approx 0$; high-card naive $+0{,}10$–$0{,}12$ & Tăng khi category thưa \cite{prokhorenkova2018,sharma2026} & Nhất quán.\\
+D3 $q=10\%$ & $+0{,}001$ / $+0{,}003$ / $+0{,}114$ & Tăng theo năng lực mô hình \cite{roth2026} & Nhất quán về hướng; ở đây RF nhạy hơn DT vì DT bị giới hạn độ sâu.\\
+U1 & $\approx 0$ & Thổi phồng \cite{tampu2022,rosenblatt2024} & Khác biệt, giải thích được bởi dữ liệu không có cụm gian lận theo người dùng.\\
+$\Dclean$ & $\approx 0$ ở mọi tổ hợp & Ít tài liệu đo trực tiếp & Đóng góp cho G3.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hai điểm khác biệt (P6, U1) đều có giải thích hợp lý gắn với đặc điểm bộ dữ liệu. Chúng không mâu thuẫn với tài liệu mà cho thấy độ lớn của rò rỉ phụ thuộc vào \emph{cấu trúc dữ liệu}: chọn đặc trưng gây hại khi $p \gg n$, rò rỉ theo thực thể gây hại khi thực thể có hành vi đặc trưng.
+
+\section{Mức độ hoàn thành các mục tiêu nghiên cứu}
+
+\begin{table}[htbp]
+\centering
+\caption{Mức độ hoàn thành các mục tiêu nghiên cứu.}
+\label{tab:muctieu}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.8cm} X >{\raggedright\arraybackslash}p{2.4cm}}
+\toprule
+\textbf{Mục tiêu} & \textbf{Kết quả} & \textbf{Mức độ}\\
+\midrule
+Kiểm toán dữ liệu & Phát hiện khuyết thiếu, giá trị bẩn, 1.000 cặp bản sao (119 gần trùng), không có cụm gian lận theo người dùng, gần như không có tín hiệu & Hoàn thành\\
+Thiết kế đối chứng và đại lượng đo & Clean holdout bất biến theo người dùng; 4 đại lượng; pass test tự động; 585 lần huấn luyện & Hoàn thành\\
+Mô phỏng 10 cơ chế, 3 thuật toán & 21 cấu hình, 5 hạt giống; 2 biến thể mô hình phụ cho D3 & Hoàn thành\\
+Giải thích và phòng ngừa & Công thức giải tích khớp thực nghiệm cho F2, F3, D1, D3; bộ quy tắc phòng ngừa theo cơ chế & Hoàn thành, có giới hạn về tính tổng quát\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Khuyến nghị phòng ngừa rò rỉ dữ liệu}
+\label{sec:khuyennghi}
+
+\begin{hopghichu}[title={Danh mục kiểm tra chống rò rỉ}]
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Tách clean holdout trước mọi bước}, tách rời theo thực thể và theo nhóm bản sao; chỉ mở một lần sau khi đã chốt mọi quyết định.
+\item \textbf{Đặt mọi bước fit trong \code{Pipeline} sau khi chia}: imputer, scaler, encoder, selector và đặc biệt là SMOTE (dùng \code{imblearn.pipeline.Pipeline}), để cross-validation tự tuân thủ.
+\item \textbf{Không bao giờ resample tập đánh giá}; luôn báo cáo tỷ lệ gian lận của tập đánh giá cạnh AP/Precision.
+\item \textbf{Ghi thời điểm có sẵn (\code{available\_at}) của từng đặc trưng}; chỉ dùng đặc trưng có trước thời điểm dự đoán. Đánh giá thêm trên tập có đặc trưng hậu sự kiện bị che (như $\Vs_{\mathrm{deploy}}$): chênh lệch lớn là dấu hiệu rò rỉ.
+\item \textbf{Target encoding luôn dùng cross-fitting} trên tập huấn luyện; đặc biệt cẩn trọng với biến nhiều mức hoặc định danh.
+\item \textbf{Khử trùng lặp theo định danh nghiệp vụ}, không chỉ exact-match; \textbf{kiểm tra overlap} giữa tập huấn luyện và tập đánh giá (số dòng, số nhóm chung) trước khi báo cáo chỉ số.
+\item \textbf{Không dựa vào điều chuẩn mô hình} (\code{min\_samples\_leaf}, độ sâu) để chặn rò rỉ qua bản sao; chỉ chia theo nhóm mới chặn được.
+\item \textbf{Báo cáo AP và ROC-AUC cùng mốc ngẫu nhiên} và độ biến thiên qua nhiều hạt giống; nghi ngờ mọi kết quả vượt xa mốc khi dữ liệu được biết là ít tín hiệu.
+\end{enumerate}
+\end{hopghichu}
+
+\section{Những hạn chế của nghiên cứu}
+
+\subsection{Hạn chế về dữ liệu}
+Bộ dữ liệu gần như không có tín hiệu dự đoán và có nhiều đặc điểm của dữ liệu mô phỏng: phân phối đều, thuộc tính người dùng không nhất quán, ngoại lai bằng một giá trị duy nhất. Baseline ở mức ngẫu nhiên nên rò rỉ không dùng nhãn có ít “chỗ” để tác động, còn rò rỉ mang nhãn lại nổi bật hơn so với trên dữ liệu thật. Kết luận về miền gian lận vì vậy phải được diễn đạt thận trọng và cần kiểm chứng trên dữ liệu thật.
+
+\subsection{Hạn chế về thiết kế}
+F2, F3 và D3 là can thiệp nhân tạo có kiểm soát. F3 giả định kết quả thanh tra luôn đúng và việc chọn giao dịch để thanh tra độc lập với nhãn, trong khi thực tế thanh tra thường nhắm vào giao dịch đáng ngờ. F4 dùng \code{User\_ID} như một biến phân loại để minh họa trường hợp high-cardinality. Các tham số (tỷ lệ SMOTE, $k$, mức F2, độ phủ F3, $q$) được chốt trước khi chạy và không được tinh chỉnh theo kết quả. Mô hình được cấu hình cố định, không tinh chỉnh.
+
+\subsection{Hạn chế về thống kê}
+Năm hạt giống dùng chung $\Ds$ và $\Hs$ nên không độc lập; chỉ có một clean holdout. Báo cáo không thực hiện kiểm định ý nghĩa thống kê và không hiệu chỉnh đa so sánh; các con số là mô tả. Ngưỡng 0,5 cố định làm F1/Precision/Recall suy biến ở một số cấu hình.
+
+\subsection{Hạn chế về tổng quan tài liệu}
+Tổng quan là narrative/scoping review, không theo PRISMA. Một số tài liệu mới được đối chiếu qua metadata và abstract; hai benchmark gần nhất là preprint chưa qua bình duyệt. Vì vậy báo cáo diễn đạt đóng góp là \emph{bổ sung} cho các nghiên cứu này, không phải “đầu tiên”.
+
+\section{Hướng nghiên cứu tiếp theo}
+
+\begin{enumerate}
+\item Lặp lại toàn bộ thiết kế trên một bộ dữ liệu gian lận thật có tín hiệu để kiểm tra các kết quả null (P1, P2, P6, U1) và độ lớn của $\Dclean$ khi mô hình đối chứng có năng lực thật.
+\item Mô phỏng F3 thực tế hơn: thanh tra nhắm vào giao dịch có điểm rủi ro cao, có độ trễ và có sai số; kết hợp chia theo thời gian.
+\item Thay 5 hạt giống phụ thuộc bằng lặp lại độc lập (nhiều holdout) để có khoảng tin cậy và kiểm định hợp lệ, có hiệu chỉnh đa so sánh.
+\item Mở rộng sang mô hình boosting và các cấu hình điều chuẩn khác để kiểm tra mối quan hệ giữa năng lực ghi nhớ và độ nhạy với bản sao.
+\item Tổng quát hóa công thức ghi nhớ~\eqref{eq:apc} cho trường hợp ghi nhớ không hoàn hảo và đặc trưng có tín hiệu thật.
+\end{enumerate}
+
+\section{Kết luận chung}
+
+Đề tài cho thấy rò rỉ dữ liệu không phải một hiện tượng đồng nhất. Trên bộ dữ liệu phát hiện gian lận được khảo sát, những cơ chế đưa \emph{thông tin nhãn} qua ranh giới huấn luyện–đánh giá (SMOTE trước khi chia, đặc trưng hậu sự kiện, proxy nhãn, target encoding không cross-fitting, bản sao) có thể biến một mô hình ở mức ngẫu nhiên thành một mô hình có AP báo cáo trên 0,9; những cơ chế chỉ rò rỉ thống kê không giám sát (chuẩn hóa, điền khuyết) gần như vô hại. Độ nhạy của thuật toán phụ thuộc vào cơ chế: với rò rỉ dạng đặc trưng mọi mô hình đều bị lừa như nhau, với rò rỉ dạng ghi nhớ thì Random Forest nhạy nhất. Ở mọi cấu hình, một clean holdout tách theo thực thể đã phơi bày điểm số ảo, và độ lớn của sự thổi phồng có thể được dự đoán bằng giải tích từ lượng thông tin nhãn bị rò.
+
+Thông điệp thực hành rút ra là: \emph{một điểm đánh giá chỉ đáng tin bằng quy trình đã tạo ra nó}. Một clean holdout được tách đúng cách, các bước fit được đặt trong pipeline sau khi chia, và việc kiểm tra thời điểm có sẵn của đặc trưng là những biện pháp đơn giản nhưng đủ để chặn mọi cơ chế rò rỉ đã khảo sát.

@@ -1,0 +1,205 @@
+\chapter{Thiết kế thực nghiệm và khung đánh giá}
+\label{ch:thietke}
+
+Chương này trình bày cách chia dữ liệu, cấu hình mô hình, chỉ số đánh giá, các đại lượng đo và mười kịch bản rò rỉ. Mọi tham số được chốt \emph{trước} khi chạy và không điều chỉnh theo kết quả.
+
+\section{Nguyên tắc chung: so sánh ghép cặp có đối chứng}
+
+Mỗi kịch bản gồm hai nhánh. Nhánh \textbf{đối chứng} (\emph{control}) tuân thủ đúng quy trình hợp lệ. Nhánh \textbf{bị nhiễm} (\emph{contaminated}) cố ý vi phạm đúng một quy tắc, ví dụ mở rộng phạm vi fit của bộ chuẩn hóa sang tập kiểm định. Mọi yếu tố còn lại được giữ giống hệt: cùng chỉ số dòng của $\Ts$ và $\Vs$, cùng nhãn, cùng cấu hình mô hình, cùng hạt giống. Nhờ vậy, chênh lệch giữa hai nhánh có thể quy cho đúng cơ chế rò rỉ đang xét. Mỗi so sánh được lặp lại với 5 hạt giống $\{13, 37, 71, 101, 131\}$ và tính ghép cặp theo (mô hình, hạt giống). Trong mã nguồn và README, ba vai trò đánh giá được đặt tên là \code{CONTROL\_VALID} (nhánh đối chứng chấm trên $\Vs$), \code{CONTAMINATED\_EVAL} (nhánh bị nhiễm chấm trên tập đánh giá của nó) và \code{CLEAN\_HOLDOUT} (tập $\Hs$ ở Mục~\ref{sec:phanhoach}).
+
+\section{Phân cấp phân hoạch dữ liệu}
+\label{sec:phanhoach}
+
+\paragraph{Clean holdout $\Hs$.} Ngay sau khi nạp dữ liệu, nhóm tách 20\% dữ liệu thành $\Hs$ bằng \code{Stratified\allowbreak{}Group\allowbreak{}KFold} (5 fold, hạt giống 2026), nhóm theo \code{User\_ID} và phân tầng theo nhãn. $\Hs$ \emph{bất biến} và được dùng chung cho mọi notebook (danh sách dòng được lưu và kiểm tra khớp ở đầu mỗi notebook). $\Hs$ không bao giờ tham gia fit bộ tiền xử lý, chọn đặc trưng, mã hóa, SMOTE hay tạo đặc trưng tổng hợp. Vì chia theo người dùng và mỗi cặp bản sao thuộc cùng một người dùng, không cặp bản sao nào vắt qua ranh giới $\Ds$/$\Hs$.
+
+\paragraph{Phân hoạch phát triển $\Ts$/$\Vs$.} Phần còn lại $\Ds$ được chia thành $\Ts$ và $\Vs$ với tỷ lệ $\approx 75/25$ bằng \code{Stratified\allowbreak{}Group\allowbreak{}KFold} (4 fold) theo \code{User\_ID}, mỗi hạt giống cho một phân hoạch. Tổng thể, tỷ lệ $\Ts : \Vs : \Hs \approx 60 : 20 : 20$ (Bảng~\ref{tab:phanhoach}).
+
+\begin{table}[htbp]
+\centering
+\caption{Kích thước các tập dữ liệu ($\Ts$, $\Vs$: phạm vi qua 5 hạt giống).}
+\label{tab:phanhoach}
+\small
+\begin{tabular}{l r r r r}
+\toprule
+\textbf{Tập} & \textbf{Số dòng} & \textbf{Số người dùng} & \textbf{Số gian lận} & \textbf{Tỷ lệ gian lận (\%)}\\
+\midrule
+$\Ds$ (DEV) & 40.795 & 3.198 & 2.008 & 4,92\\
+\quad $\Ts$ & 30.596–30.599 & -- & -- & 4,92–4,93\\
+\quad $\Vs$ & 10.196–10.199 & -- & 500–503 & 4,90–4,93\\
+$\Hs$ (clean holdout) & 10.205 & 802 & 502 & 4,92\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Tiền xử lý và cấu hình mô hình}
+
+\paragraph{Tiền xử lý chuẩn.} Đặc trưng số được điền khuyết bằng trung vị rồi chuẩn hóa bằng \code{Standard\allowbreak{}Scaler}; đặc trưng phân loại được điền khuyết bằng mode rồi mã hóa One-Hot. Sau One-Hot có 25 cột. Trong nhánh đối chứng, mọi bộ biến đổi chỉ được fit trên $\Ts$ rồi áp sang $\Vs$ và $\Hs$. Lớp \code{Scoped\allowbreak{}Preprocessor} cho phép chỉ định chính xác những dòng nào được dùng để fit bộ điền khuyết và bộ chuẩn hóa; đây chính là biến can thiệp của P1 và P2. Hai cột định danh không dùng làm đặc trưng (trừ biến thể high-cardinality của F4).
+
+\paragraph{Mô hình.} Ba mô hình được cấu hình cố định, \emph{không} tinh chỉnh siêu tham số (Bảng~\ref{tab:mohinh}). Ngưỡng phân loại cố định 0,5. Mất cân bằng lớp được xử lý bằng \code{class\_weight="balanced"}, giống nhau ở hai nhánh của mỗi kịch bản; riêng P3 dùng \code{class\_weight=None} vì SMOTE đã cân bằng dữ liệu.
+
+\begin{table}[htbp]
+\centering
+\caption{Cấu hình mô hình (scikit-learn 1.9.1).}
+\label{tab:mohinh}
+\small
+\begin{tabularx}{\textwidth}{l X l}
+\toprule
+\textbf{Mô hình} & \textbf{Tham số} & \textbf{Vai trò}\\
+\midrule
+Logistic Regression (LR) & \code{max\_iter=2000}, phạt L2 mặc định ($C=1$) & Mô hình tuyến tính\\
+Decision Tree (DT) & \code{max\_depth=8}, \code{min\_samples\_leaf=50} & Cây đơn có điều chuẩn\\
+Random Forest (RF) & 200 cây, \code{min\_samples\_leaf=10}, \code{max\_features="sqrt"} & Mô hình tập hợp (bagging)\\
+\midrule
+DT$^{g}$ (phụ) & không giới hạn độ sâu, lá $\ge 1$ & Kiểm tra khả năng ghi nhớ (D3)\\
+RF$^{g}$ (phụ) & 200 cây, lá $\ge 1$ & Kiểm tra khả năng ghi nhớ (D3)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Chỉ số đánh giá}
+
+Lớp dương là giao dịch gian lận ($y=1$). Gọi $s(x)$ là điểm xác suất mô hình gán cho giao dịch $x$. Sắp các giao dịch theo điểm giảm dần; gọi $\mathrm{P}@k$ và $\mathrm{R}@k$ là precision và recall khi lấy $k$ giao dịch đầu.
+
+\begin{dinhnghia}[Average Precision]
+\label{dn:ap}
+Với tập đánh giá có $P$ giao dịch gian lận,
+\begin{equation}
+\label{eq:ap}
+\begin{aligned}
+\AP &= \sum_{k} \bigl(\mathrm{R}@k - \mathrm{R}@(k-1)\bigr)\,\mathrm{P}@k\\
+     &= \frac{1}{P}\sum_{j=1}^{P} \mathrm{P}@r_j,
+\end{aligned}
+\end{equation}
+trong đó $r_j$ là thứ hạng của giao dịch gian lận thứ $j$ (dạng tổng bậc thang của \code{average\_precision\_score}, không phải diện tích hình thang).
+\end{dinhnghia}
+
+Chỉ số chính là \textbf{AP}, vì nó tập trung vào lớp thiểu số \cite{saito2015} và có mốc ngẫu nhiên đơn giản bằng tỷ lệ gian lận $\pi$ (Mệnh đề~\ref{md:apngaunhien}). Chỉ số phụ là \textbf{ROC-AUC}, không phụ thuộc $\pi$ nên đặc biệt hữu ích khi tập đánh giá bị đổi tỷ lệ gian lận (P3). Các chỉ số theo ngưỡng (F1, Precision, Recall) được báo cáo kèm nhưng dễ suy biến ở ngưỡng 0,5 cố định. Nếu tập đánh giá chỉ có một lớp, chỉ số được ghi là không xác định thay vì gán 0 hoặc 1.
+
+\section{Các đại lượng đo}
+\label{sec:daiLuong}
+
+Ký hiệu $M(\text{nhánh}, \text{tập đánh giá})$ là giá trị một chỉ số của mô hình được huấn luyện theo một nhánh và chấm trên một tập đánh giá, với cùng mô hình và cùng hạt giống. Gọi $\Vs^{*}$ là tập đánh giá mà người mắc lỗi sẽ dùng: thường $\Vs^{*}=\Vs$, riêng P3 là $\Vs'$ (có thêm điểm tổng hợp).
+
+\begin{dinhnghia}[Bốn đại lượng đo]
+\label{dn:daiLuong}
+\begin{align}
+\Dcontam &= M(\text{contam}, \Vs^{*}) - M(\text{control}, \Vs), \label{eq:dcontam}\\
+\DsameV  &= M(\text{contam}, \Vs) - M(\text{control}, \Vs), \label{eq:dsamev}\\
+\Dclean  &= M(\text{contam}, \Hs) - M(\text{control}, \Hs), \label{eq:dclean}\\
+\Gap     &= M(\text{contam}, \Vs^{*}) - M(\text{contam}, \Hs). \label{eq:gap}
+\end{align}
+\end{dinhnghia}
+
+Ý nghĩa: $\Dcontam$ là mức “đẹp lên” mà người mắc lỗi sẽ nhìn thấy; $\DsameV$ là so sánh ghép cặp trên cùng quần thể đánh giá thật (trùng với $\Dcontam$ khi $\Vs^{*}=\Vs$); $\Dclean$ trả lời câu hỏi rò rỉ có làm mô hình \emph{thực sự} tốt hơn hay xấu hơn không; $\Gap$ đo khoảng cách giữa điểm được báo cáo và hiệu năng thật của chính mô hình đó.
+
+\begin{nhanxet}
+Khi hai nhánh dùng hai tập $\Vs$ khác nhau (D1, U1 dùng hai cách chia khác nhau), $\Dcontam$ không còn là so sánh ghép cặp mà chỉ mang tính \emph{mô tả}; khi đó $\DsameV$ không được định nghĩa, nhưng $\Dclean$ vẫn ghép cặp vì $\Hs$ là chung.
+\end{nhanxet}
+
+\section{Mười kịch bản rò rỉ}
+
+Bảng~\ref{tab:kichban} liệt kê mười kịch bản. Mỗi kịch bản có một mã riêng (P, F, D, U); README gọi gộp nhóm theo cách khác, phần đối chiếu nằm ở Phụ lục~\ref{pl:hieuchinh}.
+
+\begin{table}[htbp]
+\centering
+\caption{Mười kịch bản rò rỉ và 21 cấu hình được khảo sát.}
+\label{tab:kichban}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+\textbf{Kịch bản} & \textbf{Đối chứng} & \textbf{Bị nhiễm} & \textbf{Mức}\\
+\midrule
+\multicolumn{4}{l}{\textit{Preprocessing Leakage}}\\
+P1 Scaler & \code{Standard\allowbreak{}Scaler} fit trên $\Ts$ & fit trên $\Ts\cup\Vs$ (chỉ $X$) & 1 mức\\
+P2 Imputation & Imputer (trung vị/mode) fit trên $\Ts$ & fit trên $\Ts\cup\Vs$ & 1 mức\\
+P3 SMOTE & SMOTENC chỉ trên $\Ts$; chấm $\Vs$ gốc & SMOTENC trên toàn $\Ds$ \emph{trước khi chia}; chấm $\Vs'$ & 1:10, 1:1\\
+P6 Feature sel. & \code{SelectKBest(f\_classif)} fit trên $(X_\Ts, y_\Ts)$ & fit trên $(X_{\Ts\cup\Vs}, y_{\Ts\cup\Vs})$ & $k=10$\\
+\midrule
+\multicolumn{4}{l}{\textit{Feature Leakage}}\\
+F2 Noisy target & Chỉ 9 đặc trưng hợp lệ & Thêm proxy $z$: $P(z{=}1|y{=}1)=s$, $P(z{=}1|y{=}0)=f$ & $(s,f)\in\{(0{,}3;0{,}1),$ $(0{,}6;0{,}05),$ $(0{,}9;0{,}01)\}$\\
+F3 Post-event & Chỉ 9 đặc trưng hợp lệ & Thêm \code{Investigation\_Result}: kết quả thanh tra đúng nhãn, có ở tỷ lệ $c$ giao dịch & $c\in\{10,30,50,80\}\%$\\
+F4 Target enc. & Mã hóa OOF trong $\Ts$; ánh xạ cho $\Vs$/$\Hs$ học từ $y_\Ts$ & \emph{V-label}: ánh xạ cho $\Vs$ học từ $y_{\Ts\cup\Vs}$; \emph{naive}: fit trên $\Ds$, không cross-fitting & low-card (4 biến), high-card (+\code{User\_ID})\\
+\midrule
+\multicolumn{4}{l}{\textit{Duplicate / User Leakage}}\\
+D1 Duplicate & Chia $\Ts/\Vs$ theo nhóm \code{Transaction\_ID} & Chia ngẫu nhiên theo dòng & 1 mức\\
+U1 User-level & Chia theo nhóm \code{User\_ID} & Chia theo nhóm \code{Transaction\_ID} & 1 mức\\
+D3 Dup. ratio & $\Ts$ + bản sao của cùng số dòng $\Ts$ & $\Ts$ + bản sao của $q$\% dòng $\Vs$ & $q\in\{5,10,20\}\%$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Nhóm Preprocessing}
+
+\textbf{P1} và \textbf{P2} chỉ khác nhánh đối chứng ở \emph{phạm vi fit} của một bộ biến đổi không giám sát: bộ chuẩn hóa (P1) hoặc bộ điền khuyết (P2) học thống kê từ $\Ts\cup\Vs$. Mô hình vẫn chỉ huấn luyện trên $\Ts$ và chấm trên cùng $\Vs$.
+
+\textbf{P3} mô phỏng lỗi kinh điển: chạy SMOTE trên toàn bộ $\Ds$ \emph{trước} khi chia. Nhóm dùng SMOTENC ($k=5$) vì dữ liệu trộn số và phân loại; SMOTE thường trên ma trận One-Hot sinh ra giá trị phân số (ví dụ 0,3) ở cột One-Hot, tạo ra một “dấu vân tay” giúp mô hình cây nhận diện điểm tổng hợp. Để cô lập hiệu ứng SMOTE khỏi rò rỉ bản sao/người dùng, các dòng thật giữ nguyên vị trí như nhánh đối chứng, còn các điểm tổng hợp được chia ngẫu nhiên 75/25 vào $\Ts'$ và $\Vs'$. Nhánh bị nhiễm được chấm trên ba tập: $\Vs'$ (điểm báo cáo), $\Vs$ thật (so sánh ghép cặp) và $\Hs$.
+
+\textbf{P6} chọn 10 trong 25 cột bằng kiểm định $F$; nhánh bị nhiễm dùng thêm \emph{nhãn} của $\Vs$ để chọn. Giá trị $k$ được cố định trước, không chọn theo $\Vs$ hay $\Hs$.
+
+\subsection{Nhóm Feature}
+
+\textbf{F2} thêm một proxy nhị phân $z$ được sinh từ nhãn với độ nhạy $s$ và tỷ lệ dương tính giả $f$, mô phỏng một nguồn tin chỉ có \emph{sau} khi biết kết quả. Một số ngẫu nhiên chung cho mỗi dòng làm cho các mức lồng nhau, cho phép đo theo liều lượng một cách sạch. \textbf{F3} mô phỏng đặc trưng hậu sự kiện \code{Investigation\_Result}: mỗi giao dịch trong $\Ds$ được “thanh tra” ngẫu nhiên với xác suất $c$, độc lập với nhãn, và kết quả thanh tra luôn đúng. Đặc trưng được mã hóa thành hai cột \code{audited\_fraud}, \code{audited\_legit} (cả hai bằng 0 nghĩa là chưa thanh tra). Ở cả F2 và F3, \emph{không} sinh đặc trưng từ nhãn của $\Hs$; trên $\Hs$ áp dụng chính sách triển khai: $z=0$ và “chưa thanh tra”. Nhóm thêm tập $\Vs_{\mathrm{deploy}}$ là $\Vs$ với đặc trưng bị che như $\Hs$, để tách hiệu ứng “mất đặc trưng” khỏi hiệu ứng “khác quần thể”.
+
+\textbf{F4} dùng \code{Target\allowbreak{}Encoder} của scikit-learn (\code{smooth="auto"}, cross-fitting 5 fold). Biến thể \emph{V-label} giữ nguyên cách mã hóa $\Ts$ như đối chứng, chỉ mã hóa $\Vs$ bằng ánh xạ học từ cả $y_\Vs$; mô hình do đó giống hệt đối chứng. Biến thể \emph{naive} fit bộ mã hóa trên $\Ds$ rồi mã hóa cả $\Ts$ lẫn $\Vs$, tức vừa không cross-fitting vừa lộ nhãn $\Vs$. Hai tập biến: \emph{low-card} (4 biến phân loại, 4–8 mức) và \emph{high-card} (thêm \code{User\_ID}, 4.000 mức).
+
+\subsection{Nhóm Duplicate/User}
+
+Ba cách chia lồng nhau: theo \code{User\_ID} $\supset$ theo \code{Transaction\_ID} $\supset$ theo dòng, vì mỗi cặp bản sao thuộc cùng một người dùng. \textbf{D1} so sánh chia theo \code{Transaction\_ID} (không cặp nào vắt qua) với chia ngẫu nhiên theo dòng; \textbf{U1} so sánh chia theo \code{User\_ID} với chia theo \code{Transaction\_ID}, tức chỉ cô lập việc cùng một người có giao dịch ở cả hai phía. \textbf{D3} là can thiệp có kiểm soát: chọn ngẫu nhiên (phân tầng theo lớp) $q$\% dòng của $\Vs$, chép mỗi dòng đúng một lần vào tập huấn luyện; nhánh đối chứng chép cùng số dòng \emph{của $\Ts$} với cùng số dòng mỗi lớp, nên hai nhánh có cùng kích thước và tỷ lệ gian lận huấn luyện. Cả hai được chấm trên cùng $\Vs$ nguyên vẹn, kèm hai tập con $\Vs_{\mathrm{leaked}}$ (các dòng đã bị chép) và $\Vs_{\mathrm{rest}}$.
+
+\section{Ma trận luồng thông tin}
+
+Bảng~\ref{tab:luong} chỉ rõ thông tin gì được phép vượt ranh giới trong mỗi kịch bản bị nhiễm và thông tin gì không bao giờ vượt. Điểm chung là không có thông tin nào của $\Hs$ đi vào bất kỳ bước fit nào.
+
+\begin{table}[htbp]
+\centering
+\caption{Thông tin vượt ranh giới trong nhánh bị nhiễm.}
+\label{tab:luong}
+\small
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+\textbf{Kịch bản} & \textbf{Vượt ranh giới (cố ý)} & \textbf{Không bao giờ vượt}\\
+\midrule
+P1 & $X_\Vs \to$ \code{mean\_}, \code{scale\_} của bộ chuẩn hóa & $X_\Hs$, $y_\Hs$\\
+P2 & $X_\Vs \to$ trung vị, mode của bộ điền khuyết & $X_\Hs$, $y_\Hs$\\
+P3 & láng giềng gian lận của $\Vs$ $\to$ điểm tổng hợp trong $\Ts'$ (và ngược lại) & mẫu và nhãn của $\Hs$\\
+P6 & $y_\Vs \to$ tập đặc trưng được chọn & $y_\Hs$\\
+F2 & $y_\Ds \to$ proxy $z$ trong $\Ts$ và $\Vs$ & $y_\Hs \to z_\Hs$\\
+F3 & $y_\Ds \to$ kết quả thanh tra trong $\Ts$ và $\Vs$ & $y_\Hs$ làm đặc trưng\\
+F4 & $y_\Vs \to$ ánh xạ mã hóa cho $\Vs$ & $y_\Hs \to$ ánh xạ\\
+D1 & cặp bản sao vắt qua $\Ts'$/$\Vs'$ & cặp bản sao vắt qua $\Ds$/$\Hs$\\
+U1 & cùng người dùng ở cả $\Ts$ và $\Vs$ & người dùng của $\Hs$\\
+D3 & bản sao dòng $\Vs$ được chép vào $\Ts$ & bản sao dòng $\Hs$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Kiểm soát thực nghiệm}
+
+Mỗi bước có một phép kiểm tra tự động (\emph{pass test}) bằng \code{assert}, chẳng hạn: tập người dùng của $\Ds$ và $\Hs$ rời nhau; \code{Transaction\_ID} của $\Ds$ và $\Hs$ rời nhau; dòng dùng để fit bộ chuẩn hóa của nhánh đối chứng là tập con của $\Ts$; không có giá trị $z$ hay cờ thanh tra nào cho $\Hs$; không dòng nào của $\Hs$ được chép trong D3. Mỗi lần chạy lưu mã băm dữ liệu, hạt giống, phiên bản thư viện, số lần fit, mọi chỉ số và ma trận nhầm lẫn. Tổng cộng có \textbf{585 lần huấn luyện} mô hình: 150 (Preprocessing), 225 (Feature), 210 (Duplicate/User).
+
+\section{Kiểm chứng nhánh đối chứng}
+
+Trước khi xét rò rỉ, cần xác nhận rằng nhánh đối chứng cho kết quả nhất quán giữa $\Vs$ và $\Hs$. Bảng~\ref{tab:baseline} cho thấy ba mô hình đều ở mức ngẫu nhiên trên cả hai tập, đúng như dự đoán từ kiểm toán dữ liệu: AP 0,050–0,052 so với mốc 0,049, ROC-AUC 0,50–0,51. Điểm trên $\Vs$ và trên $\Hs$ khớp nhau trong phạm vi một độ lệch chuẩn. Precision quanh 0,05 cho thấy mô hình không phân biệt được hai lớp; Recall của RF rất thấp (0,02) vì RF hầu như không vượt ngưỡng 0,5.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả nhánh đối chứng (baseline), trung bình $\pm$ độ lệch chuẩn qua 5 hạt giống.}
+\label{tab:baseline}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l c c c c c | c c}
+\toprule
+& \multicolumn{5}{c|}{\textbf{Trên $\Vs$}} & \multicolumn{2}{c}{\textbf{Trên $\Hs$}}\\
+\textbf{Mô hình} & AP & ROC-AUC & F1 & Precision & Recall & AP & ROC-AUC\\
+\midrule
+\tabinput{tables/baseline.tex}
+\midrule
+\textit{Mốc ngẫu nhiên} & 0,049 & 0,500 & -- & 0,049 & -- & 0,049 & 0,500\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\section{Tóm tắt chương}
+
+Thiết kế gồm một clean holdout $\Hs$ bất biến, tách theo người dùng, và 5 phân hoạch phát triển $\Ts/\Vs$. Mười kịch bản rò rỉ thuộc ba nhóm được so sánh ghép cặp với nhánh đối chứng qua bốn đại lượng $\Dcontam$, $\DsameV$, $\Dclean$ và $\Gap$. Nhánh đối chứng cho kết quả ở mức ngẫu nhiên và nhất quán giữa $\Vs$ và $\Hs$. Ba chương tiếp theo trình bày kết quả của từng nhóm rò rỉ.

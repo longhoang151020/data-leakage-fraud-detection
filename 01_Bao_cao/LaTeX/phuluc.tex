@@ -1,0 +1,213 @@
+\chapter{Các kết quả toán học}
+\label{pl:toan}
+
+Phụ lục này chứa phát biểu và chứng minh của các kết quả giải tích được dùng trong Chương~\ref{ch:pre}–\ref{ch:dup}. Ký hiệu: tập đánh giá có $N$ giao dịch, trong đó $P$ giao dịch gian lận, tỷ lệ gian lận $\pi = P/N$. AP được định nghĩa ở~\eqref{eq:ap}. Các kết quả về AP là \emph{xấp xỉ khi $N$ lớn}: tổng theo thứ hạng được thay bằng tích phân và các tỷ lệ ngẫu nhiên được thay bằng giá trị kỳ vọng. Với $N \approx 10^4$ và $P \approx 500$ như trong đề tài, sai số của các xấp xỉ này nhỏ so với độ biến thiên giữa các hạt giống.
+
+\section{Mốc AP của bộ xếp hạng ngẫu nhiên}
+
+\begin{menhde}
+\label{md:apngaunhien}
+Nếu thứ tự xếp hạng là một hoán vị ngẫu nhiên đều của $N$ giao dịch, thì khi $N \to \infty$ với $\pi$ cố định, $\AP \to \pi$ theo xác suất. Nói riêng, AP kỳ vọng của bộ phân loại không có thông tin xấp xỉ bằng tỷ lệ gian lận của tập đánh giá.
+\end{menhde}
+
+\begin{proof}
+Gọi $r_j$ là thứ hạng của giao dịch gian lận thứ $j$. Trong một hoán vị ngẫu nhiên, $r_j$ là thống kê thứ tự thứ $j$ của $P$ điểm rút không hoàn lại từ $\{1,\dots,N\}$, nên $r_j/N$ tập trung quanh $j/P$; cụ thể, với mọi $\varepsilon > 0$, $\sup_{j \ge \varepsilon P} |r_j \pi/j - 1| \to 0$ theo xác suất. Do đó $\mathrm{P}@r_j = j/r_j \to \pi$ đều trên $j \ge \varepsilon P$. Phần $j < \varepsilon P$ đóng góp vào trung bình~\eqref{eq:ap} không quá $\varepsilon$ vì $\mathrm{P}@r_j \le 1$. Cho $\varepsilon \to 0$ ta được $\AP \to \pi$.
+\end{proof}
+
+\begin{hequa}[Dịch chuyển mốc do đổi tỷ lệ gian lận]
+\label{hq:prevalence}
+Nếu tập đánh giá bị thay bằng $\Vs'$ có tỷ lệ gian lận $\pi' \neq \pi$ (như P3), mốc AP ngẫu nhiên dịch từ $\pi$ sang $\pi'$. Với P3, $\pi' \approx 0{,}091$ (1:10) và $0{,}500$ (1:1). Vì vậy AP trên $\Vs'$ không so sánh trực tiếp được với AP trên $\Vs$; ROC-AUC, có mốc 0,5 bất kể tỷ lệ gian lận, là chỉ số phù hợp hơn cho so sánh này.
+\end{hequa}
+
+\section{AP dưới giả thiết ghi nhớ một tỷ lệ của tập đánh giá}
+
+\begin{menhde}[Công thức ghi nhớ]
+\label{md:ghinho}
+Giả sử một tập con $K$ gồm tỷ lệ $c \in (0,1)$ giao dịch đánh giá được chọn \emph{độc lập với nhãn}, và mô hình “biết” nhãn của mọi giao dịch trong $K$: các giao dịch gian lận thuộc $K$ được xếp đầu, các giao dịch hợp lệ thuộc $K$ được xếp cuối, còn các giao dịch ngoài $K$ được xếp theo thứ tự ngẫu nhiên ở giữa. Khi đó, xấp xỉ khi $N$ lớn,
+\begin{equation}
+\label{eq:apghinho}
+\AP(c) = c + \pi(1-c) + \pi c (1-\pi)\,\ln\!\left(1 + \frac{1-c}{c\,\pi}\right).
+\end{equation}
+\end{menhde}
+
+\begin{proof}
+Vì $K$ độc lập với nhãn, $K$ chứa khoảng $cP$ giao dịch gian lận, và phần ngoài $K$ có $(1-c)N$ giao dịch với $(1-c)P$ gian lận, tức tỷ lệ gian lận vẫn là $\pi$.
+
+\emph{Khối đầu.} $cP$ giao dịch gian lận của $K$ đứng ở các hạng $1,\dots,cP$, mỗi giao dịch có precision bằng 1. Đóng góp của chúng vào~\eqref{eq:ap} là $\frac{1}{P}\cdot cP = c$.
+
+\emph{Khối giữa.} Xét giao dịch gian lận thứ $k$ trong phần ngoài $K$. Theo lập luận của Mệnh đề~\ref{md:apngaunhien}, để gặp $k$ giao dịch gian lận trong khối ngẫu nhiên cần khoảng $k/\pi$ giao dịch. Do đó thứ hạng của nó khoảng $cP + k/\pi$, và số giao dịch gian lận đứng trước hoặc tại đó là $cP + k$. Precision tương ứng là
+\[
+\mathrm{P}@r = \frac{cP + k}{cP + k/\pi}.
+\]
+Khối cuối chỉ chứa giao dịch hợp lệ nên không đóng góp. Đặt $x = k/P$ và thay tổng bằng tích phân:
+\[
+\AP(c) = c + \int_{0}^{1-c} \frac{c + x}{c + x/\pi}\,dx .
+\]
+Biến đổi hàm dưới dấu tích phân:
+\[
+\frac{c+x}{c + x/\pi} = \frac{\pi(c+x)}{c\pi + x} = \pi\left[1 + \frac{c(1-\pi)}{c\pi + x}\right].
+\]
+Tích phân từ $0$ đến $1-c$ cho
+\[
+\pi(1-c) + \pi c(1-\pi)\bigl[\ln(c\pi + 1 - c) - \ln(c\pi)\bigr]
+= \pi(1-c) + \pi c (1-\pi)\ln\!\left(1 + \frac{1-c}{c\pi}\right).
+\]
+Cộng với đóng góp $c$ của khối đầu ta được~\eqref{eq:apghinho}.
+\end{proof}
+
+\begin{nhanxet}
+Công thức có hai giới hạn đúng như trực giác: khi $c \to 0$, $c\ln(1/c) \to 0$ nên $\AP(c) \to \pi$ (mốc ngẫu nhiên); khi $c \to 1$, $\AP(c) \to 1$. Số hạng logarit là phần “thưởng” mà khối giữa nhận được nhờ các giao dịch gian lận đã biết đứng ở đầu bảng; vì vậy $\AP(c)$ lớn hơn đáng kể so với xấp xỉ ngây thơ $c + (1-c)\pi$. Ví dụ, với $c = 0{,}8$ và $\pi = 0{,}0491$, xấp xỉ ngây thơ cho 0,810 trong khi~\eqref{eq:apghinho} cho 0,877, và giá trị đo được của LR là 0,871.
+\end{nhanxet}
+
+\begin{hequa}
+\label{hq:ghinho}
+Công thức~\eqref{eq:apghinho} áp dụng cho:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{F3}, với $c$ là độ phủ thanh tra: giao dịch được thanh tra chọn độc lập với nhãn và kết quả thanh tra đúng bằng nhãn;
+\item \textbf{D3}, với $c = q$, cho mô hình ghi nhớ hoàn hảo các dòng $\Vs$ đã bị chép (các dòng được chọn phân tầng theo lớp nên cũng có tỷ lệ gian lận $\pi$);
+\item \textbf{D1}, với $c$ là tỷ lệ dòng $\Vs$ có bản sao trong $\Ts$ ($c \approx 319{,}6/10.199 \approx 3{,}1\%$).
+\end{enumerate}
+Giá trị dự đoán được so với thực nghiệm ở Bảng~\ref{tab:theory_f} và Bảng~\ref{tab:theory_d}.
+\end{hequa}
+
+\section{AP dưới proxy nhãn nhiễu (F2)}
+
+\begin{menhde}
+\label{md:f2}
+Cho proxy nhị phân $z$ với $P(z{=}1\mid y{=}1) = s$ và $P(z{=}1\mid y{=}0) = f$. Giả sử mô hình xếp mọi giao dịch có $z=1$ trước mọi giao dịch có $z=0$, và xếp ngẫu nhiên trong mỗi khối. Đặt
+\[
+\mathrm{PPV} = \frac{s\pi}{s\pi + f(1-\pi)},\qquad
+\pi_0 = \frac{(1-s)\pi}{(1-s)\pi + (1-f)(1-\pi)},\qquad
+A = \pi_0 \cdot \frac{s\pi + f(1-\pi)}{\pi}.
+\]
+Khi đó, xấp xỉ khi $N$ lớn,
+\begin{equation}
+\label{eq:apf2}
+\AP \approx s\cdot\mathrm{PPV} + \pi_0\left[(1-s) + (s - A)\ln\frac{A + 1 - s}{A}\right].
+\end{equation}
+\end{menhde}
+
+\begin{proof}
+Khối $z=1$ có $N_1 = (s\pi + f(1-\pi))N$ giao dịch, trong đó $sP$ gian lận, tỷ lệ gian lận $\mathrm{PPV}$. Theo Mệnh đề~\ref{md:apngaunhien} áp dụng trong khối, precision tại mỗi giao dịch gian lận của khối xấp xỉ $\mathrm{PPV}$, đóng góp $s\cdot\mathrm{PPV}$. Khối $z=0$ có tỷ lệ gian lận $\pi_0$. Giao dịch gian lận thứ $k$ của khối này có hạng khoảng $N_1 + k/\pi_0$ và có $sP + k$ giao dịch gian lận đứng trước hoặc tại nó. Đặt $x = k/P$ và $\tilde N_1 = N_1/P$:
+\[
+\int_0^{1-s} \frac{s + x}{\tilde N_1 + x/\pi_0}\,dx
+= \pi_0 \int_0^{1-s} \left[1 + \frac{s - A}{A + x}\right]dx,\qquad A = \pi_0 \tilde N_1,
+\]
+cho số hạng thứ hai của~\eqref{eq:apf2}.
+\end{proof}
+
+Với $\pi = 0{,}0491$, công thức cho AP $\approx 0{,}085$, $0{,}269$ và $0{,}755$ ở ba mức yếu, vừa, mạnh, so với giá trị đo được của LR là 0,086, 0,260 và 0,758 (Bảng~\ref{tab:theory_f}).
+
+\section{Tính bất biến của cây quyết định với phép chuẩn hóa (P1)}
+
+\begin{menhde}
+\label{md:caybatbien}
+Cho $g_j(t) = (t - \mu_j)/\sigma_j$ với $\sigma_j > 0$, áp dụng riêng cho từng đặc trưng $j$. Một cây CART huấn luyện trên $\{(g(x_i), y_i)\}$ phân hoạch các điểm huấn luyện giống hệt cây huấn luyện trên $\{(x_i, y_i)\}$ (với cùng quy tắc phá hòa), và hai cây cho cùng dự đoán trên mọi điểm $x$ được biến đổi tương ứng.
+\end{menhde}
+
+\begin{proof}
+Tại mỗi nút, CART xét các phép tách dạng $x_j \le \theta$. Vì $g_j$ tăng ngặt, với mọi $\theta$ ta có $\{i : x_{ij} \le \theta\} = \{i : g_j(x_{ij}) \le g_j(\theta)\}$, nên tập các phân hoạch con có thể tạo ra là như nhau ở hai không gian. Tiêu chí tạp chất (Gini) chỉ phụ thuộc vào nhãn trong mỗi phần, nên phép tách tối ưu tương ứng nhau. Ngưỡng của scikit-learn là trung điểm của hai giá trị liên tiếp; vì $g_j$ là hàm affine, $g_j\bigl((a+b)/2\bigr) = (g_j(a) + g_j(b))/2$, nên ngưỡng cũng tương ứng chính xác. Quy nạp theo độ sâu cho kết luận.
+\end{proof}
+
+\begin{nhanxet}
+Kết quả không áp dụng cho Logistic Regression có phạt L2: thay đổi $\mu_j, \sigma_j$ làm thay đổi tỷ lệ của các hệ số trong số hạng phạt, nên nghiệm tối ưu thay đổi (dù rất ít, như quan sát ở P1). Với Random Forest, mỗi cây riêng lẻ bất biến theo cùng lập luận; các sai khác rất nhỏ quan sát được (tối đa 0,012 điểm xác suất) có thể đến từ sai số làm tròn số thực khi so sánh với ngưỡng.
+\end{nhanxet}
+
+\section{Xác suất một dòng có mặt trong mẫu bootstrap}
+
+\begin{menhde}
+\label{md:bootstrap}
+Với một mẫu bootstrap kích thước $n$ rút có hoàn lại từ $n$ dòng, xác suất một dòng cố định có mặt ít nhất một lần là $1 - (1 - 1/n)^n$, tiến tới $1 - e^{-1} \approx 0{,}632$ khi $n \to \infty$.
+\end{menhde}
+
+\begin{proof}
+Mỗi lần rút, dòng đó không được chọn với xác suất $1 - 1/n$; các lần rút độc lập nên xác suất không được chọn lần nào là $(1-1/n)^n \to e^{-1}$.
+\end{proof}
+
+Trong D3, mỗi dòng $\Vs$ bị chép có đúng một bản sao trong tập huấn luyện, nên bản sao đó có mặt trong khoảng 63\% số cây của RF. Ở những cây đó, bản sao kéo điểm của lá chứa dòng $\Vs$ về phía nhãn thật; trung bình qua 200 cây tạo nên tín hiệu xếp hạng nhất quán, giải thích vì sao RF hành xử gần như một bộ ghi nhớ hoàn hảo (Bảng~\ref{tab:theory_d}).
+
+% =====================================================================
+\chapter{Đối chiếu với README và tài liệu cũ}
+\label{pl:hieuchinh}
+
+Báo cáo lấy README của kho mã làm chuẩn về mục tiêu, thuật ngữ và cấu trúc dự án; các tài liệu cũ trong thư mục \code{MarkDown/} (tài liệu bàn giao, protocol v1, mô tả bộ dữ liệu ULB) đã lỗi thời và không còn được dùng. Bảng~\ref{tab:hieuchinh} ghi lại những điểm mà kết quả thực nghiệm khác README, cùng cách xử lý.
+
+\begin{table}[htbp]
+\centering
+\caption{Đối chiếu README và cách xử lý trong báo cáo.}
+\label{tab:hieuchinh}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Vấn đề} & \textbf{README} & \textbf{Báo cáo và cơ sở}\\
+\midrule
+Tên nhánh đánh giá & \code{CONTROL\_VALID}, \code{CONTAMINATED\_EVAL}, \code{CLEAN\_HOLDOUT}, Optimism Gap & Giữ nguyên; trong văn bản viết tắt là nhánh đối chứng, nhánh bị nhiễm, $\Hs$ và $\Gap$.\\
+Mã kịch bản & Gọi nhóm Preprocessing là “F1” và nhóm Duplicate là “F2” & Dùng mã P/F/D/U cho từng kịch bản để không nhầm với F2 (Noisy target).\\
+Số liệu F3 & AP nội bộ khoảng 0,39–0,44 ở độ phủ 80\% & Kết quả chạy lại cho 0,86–0,87, khớp công thức~\eqref{eq:apghinho} khi kết quả thanh tra luôn đúng. AP trên $\Hs$ khớp ở cả hai ($\approx 0{,}05$). Báo cáo dùng kết quả chạy lại.\\
+F4 high-cardinality & Chỉ mô tả target encoding cho cột ít giá trị & Bổ sung \code{User\_ID} (high-card), là cấu hình duy nhất của F4 có hiệu ứng rõ.\\
+Bản sao & Nêu 881 cặp bản sao giống hệt & Đúng 881 cặp giống hệt, nhưng còn 119 cặp gần trùng cùng mã; tổng 1.000 mã \code{Transaction\_ID} lặp. D1 nhóm theo \code{Transaction\_ID} để bao gồm cả cặp gần trùng.\\
+Cấu trúc mã & Liệt kê \code{src/} theo mô-đun nhưng mã thực tế nằm trong notebook & Mã được viết lại theo đúng cấu trúc mô-đun của README (Phụ lục~\ref{pl:taolap}) và chạy lại toàn bộ 585 lần huấn luyện.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\chapter{Hồ sơ tái lập kết quả}
+\label{pl:taolap}
+
+\section*{Tệp và thư mục}
+
+\begin{longtable}{@{}p{6.2cm}p{8.5cm}@{}}
+\toprule
+\textbf{Tệp} & \textbf{Nội dung}\\
+\midrule
+\code{data/fraud\_detection.csv} & Dữ liệu gốc, SHA-256 \code{9a009cd6d20720b2faed8a8b}\newline\code{4d5eb45d99008d6bc4fc77dd}\newline\code{9b5a104166c62b9d}\\
+\multicolumn{2}{@{}l}{\textit{Thư mục \code{src/}}}\\
+\code{config/settings.py} & Đường dẫn, danh sách cột, hạt giống, tham số mọi kịch bản\\
+\code{data/loader.py}, \code{data/splitter.py} & Nạp và làm sạch dữ liệu, kiểm tra mã băm; tạo $\Hs$ và phân hoạch $\Ts/\Vs$ theo nhóm\\
+\code{preprocessing/pipeline.py} & \code{Scoped\allowbreak{}Preprocessor}: chỉ định dòng nào được dùng để fit bộ điền khuyết và bộ chuẩn hóa\\
+\code{preprocessing/target\_encoding.py} & Target encoding có cross-fitting (F4)\\
+\code{models/classifiers.py} & LR, DT, RF và hai biến thể grown\\
+\code{evaluation/metrics.py}, \code{paired.py} & Tính AP, ROC-AUC, F1, Precision, Recall và các đại lượng ghép cặp\\
+\code{scenarios/preprocessing\_leakage.py} & P1, P2, P3, P6\\
+\code{scenarios/feature\_leakage.py} & F2, F3, F4\\
+\code{scenarios/duplicate\_leakage.py} & D1, U1, D3\\
+\code{visualization/plots.py} & Toàn bộ hình kết quả\\
+\multicolumn{2}{@{}l}{\textit{Tệp chạy và kiểm thử}}\\
+\code{run\_experiments.py} & Chạy thực nghiệm, ghi kết quả vào \code{results/}\\
+\code{plot\_results.py} & Vẽ 16 hình vào \code{results/figures/}\\
+\code{tests/test\_leakage\_guards.py} & Kiểm tra $\Hs$ và $\Ts/\Vs$ không giao nhau, pipeline chuẩn chỉ fit trên $\Ts$\\
+\multicolumn{2}{@{}l}{\textit{Thư mục \code{results/<nhóm>/} (preprocessing, feature, duplicate)}}\\
+\code{*\_results\_raw.csv} & Một dòng cho mỗi (kịch bản, mức, nhánh, mô hình, hạt giống, tập đánh giá)\\
+\code{*\_paired\_deltas.csv} & Các đại lượng ghép cặp theo (mô hình, hạt giống)\\
+\code{*\_summary.csv} & Trung bình $\pm$ độ lệch chuẩn qua 5 hạt giống\\
+\code{*\_diagnostics.json} & Chẩn đoán riêng của từng kịch bản\\
+\code{run\_metadata.json} & Mã băm dữ liệu, hạt giống, tham số, số lần fit, phiên bản thư viện\\
+\code{results/split\_manifest\_holdout.csv} & Danh sách dòng thuộc $\Hs$\\
+\code{results/summary/} & Bảng tổng hợp 21 cấu hình (AP và ROC-AUC)\\
+\bottomrule
+\end{longtable}
+
+\section*{Thiết lập}
+
+\begin{itemize}
+\item Python 3.13; scikit-learn 1.9.1; imbalanced-learn 0.14.2.
+\item Hạt giống clean holdout: 2026. Hạt giống phân hoạch phát triển: 13, 37, 71, 101, 131.
+\item $\Hs$: \code{Stratified\allowbreak{}Group\allowbreak{}KFold(n\_splits=5, shuffle=True)} theo \code{User\_ID}, lấy fold đầu. $\Ts/\Vs$: \code{Stratified\allowbreak{}Group\allowbreak{}KFold(n\_splits=4)} theo nhóm của từng kịch bản.
+\item Ngưỡng phân loại 0,5. SMOTENC: $k=5$, tỷ lệ 0,1 và 1,0. P6: $k=10$.
+\item F2: $(s,f) \in \{(0{,}3;\,0{,}1),\ (0{,}6;\,0{,}05),\ (0{,}9;\,0{,}01)\}$. F3: $c \in \{0{,}1;\ 0{,}3;\ 0{,}5;\ 0{,}8\}$.
+\item F4: \code{Target\allowbreak{}Encoder(smooth="auto", cv=KFold(5))}. D3: $q \in \{0{,}05;\ 0{,}1;\ 0{,}2\}$.
+\item Số lần huấn luyện: 150 (Preprocessing) + 225 (Feature) + 210 (Duplicate/User) = 585; khoảng 10 phút trên 2 nhân CPU.
+\end{itemize}
+
+\section*{Cách chạy lại}
+
+{\footnotesize
+\begin{verbatim}
+pip install -r requirements.txt
+python -m pytest -q tests      # kiem tra hang rao chong ro ri
+python run_experiments.py      # 585 lan huan luyen -> results/
+python plot_results.py         # 16 hinh -> results/figures/
+\end{verbatim}
+}
+Các bảng trong báo cáo được sinh tự động từ \code{results/*/*\_summary.csv} bằng script \code{make\_tables.py} đi kèm, nên mọi con số trong bảng trùng với tệp kết quả. Với cùng phiên bản thư viện, nhóm Feature và Duplicate cho kết quả trùng khớp với các notebook gốc; riêng P3 (SMOTENC) có thể lệch dưới 0,01 AP giữa các hệ điều hành, không làm thay đổi kết luận.

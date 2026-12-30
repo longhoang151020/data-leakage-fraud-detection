@@ -1,0 +1,37 @@
+Dữ liệu: 51000 dòng, tỷ lệ gian lận 0.0492, 4000 người dùng, 1000 mã giao dịch lặp (881 giống hệt, 119 gần trùng)
+DEV = 40795 dòng | CLEAN_HOLDOUT = 10205 dòng (502 gian lận) | seeds = [13, 37, 71, 101, 131]
+[preprocessing]
+  baseline: 21.7s
+  P1: 11.8s
+  P2: 10.9s
+  P3: 102.7s
+  P6: 16.0s
+  -> 150 lần huấn luyện, 163.3s, lưu tại /tmp/rerun/results/preprocessing
+[feature]
+  control F2/F3: 23.1s
+  F2: 31.4s
+  F3: 37.3s
+  F4: 74.0s
+  -> 225 lần huấn luyện, 166.1s, lưu tại /tmp/rerun/results/feature
+[duplicate]
+  D1/U1: 102.5s
+  D3: 149.4s
+  -> 210 lần huấn luyện, 252.4s, lưu tại /tmp/rerun/results/duplicate
+Xong: 585 lần huấn luyện. Bảng tổng hợp: /tmp/rerun/results/summary
+Δ_clean AP nằm trong [-0.0016, +0.0035] cho 63 tổ hợp kịch bản × mô hình.
+đã lưu results/figures/p_delta_contam_ap.png
+đã lưu results/figures/p_delta_clean_ap.png
+đã lưu results/figures/p_optimism_ap.png
+đã lưu results/figures/p6_selection_frequency.png
+đã lưu results/figures/f_delta_contam_ap.png
+đã lưu results/figures/f_optimism_gap_ap.png
+đã lưu results/figures/f3_dose_response_ap.png
+đã lưu results/figures/f_optimism_ap.png
+đã lưu results/figures/d_delta_contam_ap.png
+đã lưu results/figures/d_delta_clean_ap.png
+đã lưu results/figures/d3_dose_response_ap.png
+đã lưu results/figures/summary_delta_contam_ap.png
+đã lưu results/figures/summary_delta_contam_rocauc.png
+đã lưu results/figures/summary_delta_clean_ap.png
+đã lưu results/figures/summary_reported_vs_true_ap.png
+đã lưu results/figures/summary_model_sensitivity_rocauc.png

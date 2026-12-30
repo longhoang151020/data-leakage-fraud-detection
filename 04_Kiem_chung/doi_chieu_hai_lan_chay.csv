@@ -1,0 +1,11 @@
+nhom,scenario,so_dong_so_sanh,chenh_lech_toi_da_AP,chenh_lech_toi_da_ROC_AUC,chenh_lech_toi_da_F1,chenh_lech_toi_da_Precision,chenh_lech_toi_da_Recall
+preprocessing,P1,60,0.0,0.0,0.0,0.0,0.0
+preprocessing,P2,60,0.0,0.0,0.0,0.0,0.0
+preprocessing,P3,150,0.0,0.0,0.0,0.0,0.0
+preprocessing,P6,60,0.0,0.0,0.0,0.0,0.0
+feature,F2,180,0.0,0.0,0.0,0.0,0.0
+feature,F3,225,0.0,0.0,0.0,0.0,0.0
+feature,F4,180,0.0,0.0,0.0,0.0,0.0
+duplicate,D1,90,0.0,0.0,0.0,0.0,0.0
+duplicate,D3,600,0.0,0.0,0.0,0.0,0.0
+duplicate,U1,60,0.0,0.0,0.0,0.0,0.0

@@ -1,0 +1,282 @@
+% =====================================================================
+%  BÁO CÁO NGHIÊN CỨU KHOA HỌC — DATA LEAKAGE TRONG MACHINE LEARNING
+%  Biên dịch bằng XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX).
+%  Cấu trúc thư mục:
+%     main.tex, chuong1.tex ... chuong7.tex, phuluc.tex, tailieu.tex
+%     tables/  (bảng số liệu sinh tự động từ results/*.csv)
+%     hinh/    (hình lấy từ results/figures và notebooks/01_eda.ipynb)
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------------- Font & ngôn ngữ ----------------
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\newfontfamily\coverfont{Latin Modern Roman}  % phông trang bìa giống mẫu
+\setsansfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+
+% ---------------- Bố cục trang ----------------
+\usepackage[left=3cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.25}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+% ---------------- Toán học ----------------
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+
+% ---------------- Bảng, hình ----------------
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable,multirow,makecell,array}
+\usepackage{float}
+\usepackage{caption,subcaption}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified}
+\captionsetup[table]{position=top}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+\definecolor{xanhdam}{HTML}{1757AC}
+\definecolor{xamnhat}{HTML}{F4F6F8}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\newtcolorbox{hopghichu}[1][]{breakable,colback=xamnhat,colframe=xanhdam!60,
+  boxrule=0.5pt,arc=1pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,#1}
+
+% ---------------- Danh sách, tiêu đề, đầu trang ----------------
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt}
+\newif\ifphuluc\phulucfalse
+% Tiêu đề chương: định nghĩa trực tiếp, không dùng titlesec
+% (titlesec có thể làm mất tiêu đề chương trên một số phiên bản TeX Live mới, ví dụ Overleaf)
+\makeatletter
+\renewcommand{\@makechapterhead}[1]{%
+  \vspace*{-20pt}%
+  {\centering\normalfont\bfseries
+   {\Large \ifphuluc PHỤ LỤC\else CHƯƠNG\fi\ \thechapter\par}%
+   \vspace{6pt}%
+   {\LARGE #1\par}}%
+  \vspace{18pt}}
+\renewcommand{\@makeschapterhead}[1]{%
+  \vspace*{-20pt}%
+  {\centering\normalfont\bfseries\LARGE #1\par}%
+  \vspace{18pt}}
+\makeatother
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\urlstyle{same}
+
+% ---------------- Môi trường định lý ----------------
+\theoremstyle{definition}
+\newtheorem{dinhnghia}{Định nghĩa}[chapter]
+\newtheorem{menhde}[dinhnghia]{Mệnh đề}
+\newtheorem{hequa}[dinhnghia]{Hệ quả}
+\theoremstyle{remark}
+\newtheorem{nhanxet}[dinhnghia]{Nhận xét}
+\renewcommand{\proofname}{Chứng minh}
+
+% ---------------- Ký hiệu dùng chung ----------------
+\newcommand{\Dcontam}{\Delta_{\mathrm{contam}}}
+\newcommand{\DsameV}{\Delta_{\mathrm{sameV}}}
+\newcommand{\Dclean}{\Delta_{\mathrm{clean}}}
+\newcommand{\Gap}{\mathrm{Gap}}
+\newcommand{\AP}{\mathrm{AP}}
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+\newcommand{\brkus}{\textunderscore\allowbreak}
+\DeclareRobustCommand{\code}[1]{\begingroup\small\ttfamily\let\_\brkus #1\endgroup}
+\newcommand{\Hs}{\mathcal{H}}
+\newcommand{\Ts}{\mathcal{T}}
+\newcommand{\Vs}{\mathcal{V}}
+\newcommand{\Ds}{\mathcal{D}}
+
+% =====================================================================
+%  THÔNG TIN BÌA — SỬA CÁC DÒNG DƯỚI ĐÂY CHO ĐÚNG VỚI NHÓM
+% =====================================================================
+\newcommand{\CoQuanChuQuan}{ỦY BAN NHÂN DÂN THÀNH PHỐ HỒ CHÍ MINH}
+\newcommand{\TenTruong}{TRƯỜNG ĐẠI HỌC SÀI GÒN}
+\newcommand{\TenKhoa}{KHOA TOÁN – ỨNG DỤNG}
+\newcommand{\HocPhan}{PHƯƠNG PHÁP NGHIÊN CỨU KHOA HỌC}
+\newcommand{\GiangVien}{TRƯƠNG HOÀNG HUY}            % kiểm tra lại
+\newcommand{\Nganh}{Khoa học dữ liệu – DDU1231}      % kiểm tra lại
+\newcommand{\NamThucHien}{2026}
+\newcommand{\SinhVienMot}{Nguyễn Hoàng Long}  \newcommand{\MssvMot}{3123580022}
+\newcommand{\SinhVienHai}{Đường Minh Đức}  \newcommand{\MssvHai}{3123580010}
+\newcommand{\SinhVienBa}{Lê Phước Thành}   \newcommand{\MssvBa}{3123580045}
+\newcommand{\SinhVienBon}{Hà Tuấn Duy}  \newcommand{\MssvBon}{3123580006}
+
+\begin{document}
+
+% =====================================================================
+%  TRANG BÌA
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\coverfont
+\centering
+\vspace*{-1.2cm}
+{\normalsize % khung viền trang bìa: một đường viền mảnh, cách mép giấy 1,4 cm (giống mẫu)
+\tikz[remember picture,overlay]\draw[line width=0.8pt]
+  ([xshift=1.4cm,yshift=-1.4cm]current page.north west) rectangle
+  ([xshift=-1.4cm,yshift=1.4cm]current page.south east);%
+\CoQuanChuQuan\par}
+{\large\bfseries \TenTruong\par}
+\vspace{1pt}
+{\normalsize \TenKhoa\par}
+\vspace{0.6cm}
+\includegraphics[width=2.9cm]{hinh/logo_sgu.png}\par
+\vspace{0.5cm}
+{\LARGE\bfseries BÁO CÁO NGHIÊN CỨU KHOA HỌC\par}
+\vspace{0.35cm}
+{\normalsize HỌC PHẦN:\par}
+\vspace{2pt}
+{\large\bfseries \HocPhan\par}
+\vspace{0.6cm}
+{\large\bfseries ĐỀ TÀI\par}
+\vspace{0.45cm}
+{\Large\bfseries ẢNH HƯỞNG CỦA DATA LEAKAGE\\
+ĐẾN ĐỘ CHÍNH XÁC VÀ KHẢ NĂNG\\
+TỔNG QUÁT HÓA CỦA MÔ HÌNH\\
+MACHINE LEARNING\par}
+\vspace{0.25cm}
+{\normalsize\itshape Nghiên cứu thực nghiệm trên bài toán phát hiện giao dịch gian lận\par}
+\vspace{0.8cm}
+\begin{flushleft}
+\hspace*{0.6cm}%
+\begin{minipage}{0.85\textwidth}
+\normalsize
+Giảng viên phụ trách học phần: \textbf{\GiangVien}\\[3pt]
+Ngành: \textbf{\Nganh}\\[12pt]
+\textbf{Danh sách sinh viên thực hiện}\\[6pt]
+\begin{tabular}{@{}l@{\hspace{0.35em}}l@{\hspace{1.2em}}l@{}}
+1. & \SinhVienMot & \MssvMot\\[3pt]
+2. & \SinhVienHai & \MssvHai\\[3pt]
+3. & \SinhVienBa  & \MssvBa\\[3pt]
+4. & \SinhVienBon & \MssvBon\\
+\end{tabular}
+\end{minipage}
+\end{flushleft}
+\vfill
+{\normalsize Thành phố Hồ Chí Minh, năm \NamThucHien\par}
+
+\end{titlepage}
+
+% =====================================================================
+%  PHẦN ĐẦU
+% =====================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\chapter*{Phân công công việc nhóm}
+\addcontentsline{toc}{chapter}{Phân công công việc nhóm}
+\markboth{Phân công công việc nhóm}{}
+
+\begin{table}[H]
+\centering
+\caption{Bảng phân công công việc nhóm.}
+\label{tab:phancong}
+\small
+\begin{tabularx}{\textwidth}{c l c X c}
+\toprule
+\textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Nhiệm vụ} & \makecell{\textbf{Mức độ}\\\textbf{hoàn thành}}\\
+\midrule
+1 & \SinhVienMot & \MssvMot & -- Giới thiệu đề tài, tổng quan tài liệu, khoảng trống nghiên cứu.\newline -- Thiết kế thực nghiệm, tổng hợp và viết báo cáo. & 100\%\\
+2 & \SinhVienHai & \MssvHai & -- Kiểm toán dữ liệu (EDA).\newline -- Thực nghiệm Preprocessing Leakage (P1, P2, P3, P6). & 100\%\\
+3 & \SinhVienBa  & \MssvBa  & -- Thực nghiệm Feature Leakage (F2, F3, F4).\newline -- Xây dựng mô-đun pipeline dùng chung. & 100\%\\
+4 & \SinhVienBon & \MssvBon & -- Thực nghiệm Duplicate/User-level Leakage (D1, U1, D3).\newline -- Tổng hợp kết quả, trực quan hóa, kết luận. & 100\%\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\chapter*{Lời cảm ơn}
+\addcontentsline{toc}{chapter}{Lời cảm ơn}
+\markboth{Lời cảm ơn}{}
+
+Nhóm xin cảm ơn Trường Đại học Sài Gòn và Khoa Toán – Ứng dụng đã tổ chức học phần Phương pháp nghiên cứu khoa học. Nhóm trân trọng cảm ơn giảng viên \GiangVien{} về các tài liệu học phần, là cơ sở để nhóm xác định vấn đề, xây dựng mục tiêu, câu hỏi nghiên cứu, thiết kế thực nghiệm và tổ chức báo cáo.
+
+Nhóm ghi nhận nguồn gốc của bộ dữ liệu, các thư viện mã nguồn mở (scikit-learn, imbalanced-learn, pandas, NumPy, Matplotlib) và các công trình khoa học được trích dẫn. Mọi số liệu trong báo cáo do nhóm tự tính và có thể tái lập từ mã nguồn kèm theo. Mọi sai sót còn lại thuộc trách nhiệm của nhóm.
+
+\chapter*{Tóm tắt}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+\markboth{Tóm tắt}{}
+
+Data Leakage (rò rỉ dữ liệu) xảy ra khi thông tin không có sẵn tại thời điểm dự đoán lọt vào quá trình huấn luyện hoặc đánh giá mô hình. Báo cáo nghiên cứu thực nghiệm có đối chứng về tác động của rò rỉ dữ liệu đến điểm đánh giá và khả năng tổng quát hóa của ba mô hình Logistic Regression (LR), Decision Tree (DT) và Random Forest (RF) trên bài toán phát hiện giao dịch gian lận (51.000 giao dịch, 4,92\% gian lận).
+
+Về thiết kế, nhóm tách một tập kiểm thử sạch $\Hs$ (20\%, tách rời theo người dùng, bất biến) trước mọi bước xử lý, rồi so sánh từng cặp nhánh \emph{đối chứng} và \emph{bị nhiễm} trên cùng phân hoạch dữ liệu, lặp lại qua 5 hạt giống ngẫu nhiên. Mười cơ chế rò rỉ được khảo sát qua 21 cấu hình và 585 lần huấn luyện: ba nhóm \emph{Preprocessing} (chuẩn hóa, điền khuyết, SMOTE, chọn đặc trưng), \emph{Feature} (proxy nhãn nhiễu, đặc trưng hậu sự kiện, target encoding) và \emph{Duplicate/User} (bản sao, rò rỉ theo người dùng, tỷ lệ bản sao). Ba đại lượng được đo riêng: mức thổi phồng điểm báo cáo $\Dcontam$, thay đổi hiệu năng thật trên $\Hs$ là $\Dclean$, và khoảng lạc quan $\Gap$.
+
+Kiểm toán dữ liệu cho thấy bộ dữ liệu gần như không có tín hiệu dự đoán (ROC-AUC đơn biến 0,50–0,51), nên mô hình đối chứng chỉ đạt mức ngẫu nhiên (AP $\approx 0{,}05$). Trên nền đó, rò rỉ \emph{mang thông tin nhãn} làm AP báo cáo tăng tới $+0{,}92$ (SMOTE trước khi chia), $+0{,}82$ (đặc trưng hậu sự kiện, độ phủ 80\%) và $+0{,}23$ (20\% tập đánh giá có bản sao trong tập huấn luyện, chỉ với RF), trong khi rò rỉ \emph{không dùng nhãn} (chuẩn hóa, điền khuyết) không tạo khác biệt. Ở cả 63 tổ hợp kịch bản $\times$ mô hình, $|\Dclean| \le 0{,}0035$ AP: rò rỉ chỉ làm sai \emph{ước lượng}, không làm mô hình tốt hơn khi triển khai. Độ nhạy theo thuật toán phụ thuộc cơ chế: với rò rỉ dạng đặc trưng, ba mô hình bị đánh lừa như nhau; với rò rỉ dạng ghi nhớ (SMOTE, bản sao), RF nhạy nhất còn LR gần như miễn nhiễm.
+
+Nhóm xây dựng một công thức giải tích cho AP khi mô hình “biết trước” một tỷ lệ $c$ của tập đánh giá, khớp với kết quả thực nghiệm (LR, RF ở F3; RF ở D3 và D1) với sai lệch không quá $0{,}015$ AP, và một công thức tương tự cho proxy nhãn nhiễu F2. Báo cáo kết thúc bằng bộ quy tắc phòng ngừa cho từng cơ chế. Kết luận gắn với một bộ dữ liệu có đặc điểm mô phỏng và cần được kiểm chứng trên dữ liệu thật.
+
+\textbf{Từ khóa:} data leakage; đánh giá mô hình; khả năng tổng quát hóa; phát hiện gian lận; SMOTE; target encoding; group split; clean holdout.
+
+% ---------------- Mục lục ----------------
+\cleardoublepage
+\renewcommand{\contentsname}{Mục lục}
+\tableofcontents
+\cleardoublepage
+\renewcommand{\listfigurename}{Danh mục hình}
+\listoffigures
+\cleardoublepage
+\renewcommand{\listtablename}{Danh mục bảng}
+\listoftables
+
+\chapter*{Danh mục ký hiệu và từ viết tắt}
+\addcontentsline{toc}{chapter}{Danh mục ký hiệu và từ viết tắt}
+\markboth{Danh mục ký hiệu và từ viết tắt}{}
+\begin{longtable}{@{}p{3.2cm}p{11.5cm}@{}}
+\toprule
+\textbf{Ký hiệu} & \textbf{Ý nghĩa}\\
+\midrule
+$\Hs$ & Clean holdout: 20\% dữ liệu, tách rời theo \code{User\_ID}, bất biến, không tham gia bất kỳ bước fit nào\\
+$\Ds$ & Development pool (DEV), phần còn lại sau khi tách $\Hs$\\
+$\Ts$, $\Vs$ & Tập huấn luyện và tập kiểm định trong $\Ds$ (tỷ lệ $\approx 75/25$)\\
+$\Vs'$ & Tập đánh giá bị nhiễm (ví dụ $\Vs$ cộng thêm điểm SMOTE tổng hợp)\\
+$\pi$ & Tỷ lệ gian lận (prevalence) của tập đánh giá; với $\Vs$, $\Hs$: $\pi \approx 0{,}049$\\
+$\Dcontam$ & Mức thổi phồng: điểm nhánh bị nhiễm trên tập đánh giá bị nhiễm trừ điểm nhánh đối chứng trên $\Vs$\\
+$\DsameV$ & Chênh lệch ghép cặp trên cùng $\Vs$ thật (chỉ định nghĩa khi hai nhánh có cùng quần thể đánh giá)\\
+$\Dclean$ & Chênh lệch hiệu năng thật trên $\Hs$ giữa nhánh bị nhiễm và nhánh đối chứng\\
+$\Gap$ & Khoảng lạc quan (optimism gap): điểm báo cáo trừ điểm thật trên $\Hs$ của cùng mô hình bị nhiễm\\
+AP & Average Precision (diện tích dưới đường Precision–Recall theo tổng bậc thang)\\
+ROC-AUC & Diện tích dưới đường cong ROC\\
+LR, DT, RF & Logistic Regression, Decision Tree, Random Forest\\
+DT$^{g}$, RF$^{g}$ & Biến thể “grown” (không giới hạn độ sâu, lá $\ge 1$), chỉ dùng cho phân tích phụ\\
+P1, P2, P3, P6 & Kịch bản Preprocessing: Scaler, Imputation, SMOTE, Feature selection\\
+F2, F3, F4 & Kịch bản Feature: Noisy target, Post-event, Target encoding\\
+D1, U1, D3 & Kịch bản Duplicate/User: bản sao tự nhiên, rò rỉ theo người dùng, tỷ lệ bản sao\\
+OOF & Out-of-fold (cross-fitting) khi mã hóa mục tiêu\\
+SMOTE(NC) & Synthetic Minority Over-sampling Technique (biến thể cho dữ liệu hỗn hợp số–phân loại)\\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+%  NỘI DUNG CHÍNH
+% =====================================================================
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{chuong1}
+\input{chuong2}
+\input{chuong3}
+\input{chuong4}
+\input{chuong5}
+\input{chuong6}
+\input{chuong7}
+
+\appendix
+\phuluctrue
+\input{phuluc}
+
+\input{tailieu}
+
+\end{document}

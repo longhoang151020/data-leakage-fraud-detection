@@ -1,0 +1,287 @@
+[
+ {
+  "scenario": "split",
+  "seed": 13,
+  "split": "user",
+  "T_rows": 30596,
+  "V_rows": 10199,
+  "V_fraud_pct": 4.912246298656731,
+  "V_rows_with_duplicate_in_T": 0,
+  "V_rows_with_duplicate_in_T_fraud": 0,
+  "V_rows_user_in_T_pct": 0.0
+ },
+ {
+  "scenario": "split",
+  "seed": 13,
+  "split": "tid",
+  "T_rows": 30596,
+  "V_rows": 10199,
+  "V_fraud_pct": 4.922051181488381,
+  "V_rows_with_duplicate_in_T": 0,
+  "V_rows_with_duplicate_in_T_fraud": 0,
+  "V_rows_user_in_T_pct": 100.0
+ },
+ {
+  "scenario": "split",
+  "seed": 13,
+  "split": "row",
+  "T_rows": 30596,
+  "V_rows": 10199,
+  "V_fraud_pct": 4.922051181488381,
+  "V_rows_with_duplicate_in_T": 305,
+  "V_rows_with_duplicate_in_T_fraud": 11,
+  "V_rows_user_in_T_pct": 100.0
+ },
+ {
+  "scenario": "split",
+  "seed": 37,
+  "split": "user",
+  "T_rows": 30596,
+  "V_rows": 10199,
+  "V_fraud_pct": 4.922051181488381,
+  "V_rows_with_duplicate_in_T": 0,
+  "V_rows_with_duplicate_in_T_fraud": 0,
+  "V_rows_user_in_T_pct": 0.0
+ },
+ {
+  "scenario": "split",
+  "seed": 37,
+  "split": "tid",
+  "T_rows": 30596,
+  "V_rows": 10199,
+  "V_fraud_pct": 4.922051181488381,
+  "V_rows_with_duplicate_in_T": 0,
+  "V_rows_with_duplicate_in_T_fraud": 0,
+  "V_rows_user_in_T_pct": 100.0
+ },
+ {
+  "scenario": "split",
+  "seed": 37,
+  "split": "row",
+  "T_rows": 30596,
+  "V_rows": 10199,
+  "V_fraud_pct": 4.922051181488381,
+  "V_rows_with_duplicate_in_T": 330,
+  "V_rows_with_duplicate_in_T_fraud": 16,
+  "V_rows_user_in_T_pct": 100.0
+ },
+ {
+  "scenario": "split",
+  "seed": 71,
+  "split": "user",
+  "T_rows": 30597,
+  "V_rows": 10198,
+  "V_fraud_pct": 4.93233967444597,
+  "V_rows_with_duplicate_in_T": 0,
+  "V_rows_with_duplicate_in_T_fraud": 0,
+  "V_rows_user_in_T_pct": 0.0
+ },
+ {
+  "scenario": "split",
+  "seed": 71,
+  "split": "tid",
+  "T_rows": 30596,
+  "V_rows": 10199,
+  "V_fraud_pct": 4.922051181488381,
+  "V_rows_with_duplicate_in_T": 0,
+  "V_rows_with_duplicate_in_T_fraud": 0,
+  "V_rows_user_in_T_pct": 100.0
+ },
+ {
+  "scenario": "split",
+  "seed": 71,
+  "split": "row",
+  "T_rows": 30596,
+  "V_rows": 10199,
+  "V_fraud_pct": 4.922051181488381,
+  "V_rows_with_duplicate_in_T": 320,
+  "V_rows_with_duplicate_in_T_fraud": 16,
+  "V_rows_user_in_T_pct": 100.0
+ },
+ {
+  "scenario": "split",
+  "seed": 101,
+  "split": "user",
+  "T_rows": 30598,
+  "V_rows": 10197,
+  "V_fraud_pct": 4.903402961655389,
+  "V_rows_with_duplicate_in_T": 0,
+  "V_rows_with_duplicate_in_T_fraud": 0,
+  "V_rows_user_in_T_pct": 0.0
+ },
+ {
+  "scenario": "split",
+  "seed": 101,
+  "split": "tid",
+  "T_rows": 30596,
+  "V_rows": 10199,
+  "V_fraud_pct": 4.922051181488381,
+  "V_rows_with_duplicate_in_T": 0,
+  "V_rows_with_duplicate_in_T_fraud": 0,
+  "V_rows_user_in_T_pct": 100.0
+ },
+ {
+  "scenario": "split",
+  "seed": 101,
+  "split": "row",
+  "T_rows": 30596,
+  "V_rows": 10199,
+  "V_fraud_pct": 4.922051181488381,
+  "V_rows_with_duplicate_in_T": 323,
+  "V_rows_with_duplicate_in_T_fraud": 16,
+  "V_rows_user_in_T_pct": 100.0
+ },
+ {
+  "scenario": "split",
+  "seed": 131,
+  "split": "user",
+  "T_rows": 30599,
+  "V_rows": 10196,
+  "V_fraud_pct": 4.903883876029816,
+  "V_rows_with_duplicate_in_T": 0,
+  "V_rows_with_duplicate_in_T_fraud": 0,
+  "V_rows_user_in_T_pct": 0.0
+ },
+ {
+  "scenario": "split",
+  "seed": 131,
+  "split": "tid",
+  "T_rows": 30596,
+  "V_rows": 10199,
+  "V_fraud_pct": 4.922051181488381,
+  "V_rows_with_duplicate_in_T": 0,
+  "V_rows_with_duplicate_in_T_fraud": 0,
+  "V_rows_user_in_T_pct": 99.9607804686734
+ },
+ {
+  "scenario": "split",
+  "seed": 131,
+  "split": "row",
+  "T_rows": 30596,
+  "V_rows": 10199,
+  "V_fraud_pct": 4.922051181488381,
+  "V_rows_with_duplicate_in_T": 320,
+  "V_rows_with_duplicate_in_T_fraud": 20,
+  "V_rows_user_in_T_pct": 100.0
+ },
+ {
+  "scenario": "D3",
+  "seed": 13,
+  "level": "q=5%",
+  "n_V_leaked": 510,
+  "n_V_leaked_fraud": 25,
+  "V_leaked_share_pct": 5.000490244141583
+ },
+ {
+  "scenario": "D3",
+  "seed": 13,
+  "level": "q=10%",
+  "n_V_leaked": 1020,
+  "n_V_leaked_fraud": 50,
+  "V_leaked_share_pct": 10.000980488283165
+ },
+ {
+  "scenario": "D3",
+  "seed": 13,
+  "level": "q=20%",
+  "n_V_leaked": 2040,
+  "n_V_leaked_fraud": 100,
+  "V_leaked_share_pct": 20.00196097656633
+ },
+ {
+  "scenario": "D3",
+  "seed": 37,
+  "level": "q=5%",
+  "n_V_leaked": 510,
+  "n_V_leaked_fraud": 25,
+  "V_leaked_share_pct": 5.000490244141583
+ },
+ {
+  "scenario": "D3",
+  "seed": 37,
+  "level": "q=10%",
+  "n_V_leaked": 1020,
+  "n_V_leaked_fraud": 50,
+  "V_leaked_share_pct": 10.000980488283165
+ },
+ {
+  "scenario": "D3",
+  "seed": 37,
+  "level": "q=20%",
+  "n_V_leaked": 2039,
+  "n_V_leaked_fraud": 100,
+  "V_leaked_share_pct": 19.992156093734682
+ },
+ {
+  "scenario": "D3",
+  "seed": 71,
+  "level": "q=5%",
+  "n_V_leaked": 510,
+  "n_V_leaked_fraud": 25,
+  "V_leaked_share_pct": 5.000980584428319
+ },
+ {
+  "scenario": "D3",
+  "seed": 71,
+  "level": "q=10%",
+  "n_V_leaked": 1020,
+  "n_V_leaked_fraud": 50,
+  "V_leaked_share_pct": 10.001961168856639
+ },
+ {
+  "scenario": "D3",
+  "seed": 71,
+  "level": "q=20%",
+  "n_V_leaked": 2040,
+  "n_V_leaked_fraud": 101,
+  "V_leaked_share_pct": 20.003922337713277
+ },
+ {
+  "scenario": "D3",
+  "seed": 101,
+  "level": "q=5%",
+  "n_V_leaked": 510,
+  "n_V_leaked_fraud": 25,
+  "V_leaked_share_pct": 5.001471020888497
+ },
+ {
+  "scenario": "D3",
+  "seed": 101,
+  "level": "q=10%",
+  "n_V_leaked": 1020,
+  "n_V_leaked_fraud": 50,
+  "V_leaked_share_pct": 10.002942041776993
+ },
+ {
+  "scenario": "D3",
+  "seed": 101,
+  "level": "q=20%",
+  "n_V_leaked": 2039,
+  "n_V_leaked_fraud": 100,
+  "V_leaked_share_pct": 19.996077277630675
+ },
+ {
+  "scenario": "D3",
+  "seed": 131,
+  "level": "q=5%",
+  "n_V_leaked": 510,
+  "n_V_leaked_fraud": 25,
+  "V_leaked_share_pct": 5.001961553550411
+ },
+ {
+  "scenario": "D3",
+  "seed": 131,
+  "level": "q=10%",
+  "n_V_leaked": 1020,
+  "n_V_leaked_fraud": 50,
+  "V_leaked_share_pct": 10.003923107100823
+ },
+ {
+  "scenario": "D3",
+  "seed": 131,
+  "level": "q=20%",
+  "n_V_leaked": 2039,
+  "n_V_leaked_fraud": 100,
+  "V_leaked_share_pct": 19.998038446449588
+ }
+]

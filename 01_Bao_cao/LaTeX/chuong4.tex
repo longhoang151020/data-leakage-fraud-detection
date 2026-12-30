@@ -1,0 +1,107 @@
+\chapter{Kết quả Preprocessing Leakage}
+\label{ch:pre}
+
+Chương này trình bày kết quả của bốn kịch bản P1 (chuẩn hóa), P2 (điền khuyết), P3 (SMOTE) và P6 (chọn đặc trưng). Mọi số liệu là trung bình $\pm$ độ lệch chuẩn qua 5 hạt giống; vì các hạt giống dùng chung $\Ds$ và $\Hs$ nên không độc lập, các con số mang tính \emph{mô tả}, không phải kiểm định ý nghĩa thống kê.
+
+\section{Kết quả tổng hợp}
+
+Bảng~\ref{tab:pre_ap} cho kết quả AP. Hai kịch bản không dùng nhãn (P1, P2) không tạo khác biệt; P3 thổi phồng rất mạnh; P6 cho hiệu ứng nhỏ. Ở mọi kịch bản, điểm của mô hình bị nhiễm trên $\Hs$ vẫn ở mức ngẫu nhiên ($\approx 0{,}05$), $|\Dclean| \le 0{,}001$.
+
+\begin{table}[htbp]
+\centering
+\caption{Preprocessing Leakage — Average Precision (mốc ngẫu nhiên $\approx 0{,}049$). Cột cuối: số hạt giống có $\Dcontam > 0$.}
+\label{tab:pre_ap}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l l l c c c c c c c c}
+\toprule
+\textbf{KB} & \textbf{Mức} & \textbf{MH} & \textbf{Control@$\Vs$} & \textbf{Contam@$\Vs^{*}$} & $\bm{\Dcontam}$ & $\bm{\DsameV}$ & \textbf{Contam@$\Hs$} & $\bm{\Dclean}$ & $\bm{\Gap}$ & \textbf{\#>0}\\
+\midrule
+\tabinput{tables/pre_ap.tex}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{hinh/p_delta_contam_ap.png}
+\caption{$\Dcontam$ (AP) của nhóm Preprocessing. Chấm lớn: trung bình 5 hạt giống; thanh ngang: $\pm 1$ độ lệch chuẩn; chấm mờ: từng hạt giống.}
+\label{fig:p_delta}
+\end{figure}
+
+\section{P1 — Rò rỉ khi chuẩn hóa}
+
+\paragraph{Kết quả.} $\Dcontam = 0$ ở cả ba mô hình (sai khác dưới $10^{-4}$), $\Dclean \approx 0$. Đây là một kết quả \emph{null} có giá trị.
+
+\paragraph{Giải thích.} Thống kê của bộ chuẩn hóa học từ $\Ts$ và từ $\Ts\cup\Vs$ lệch nhau rất ít: trung bình lệch dưới 0,3\% độ lệch chuẩn và độ lệch chuẩn lệch dưới 0,11\% ở cả năm cột số. Lý do là $\Ts$ và $\Vs$ được rút từ cùng một phân phối với hơn 30.000 dòng, nên thêm $\Vs$ gần như không đổi ước lượng. Hơn nữa, với DT, dự đoán của hai nhánh \emph{giống hệt}: phép chuẩn hóa là một hàm affine tăng ngặt trên từng cột, và cây quyết định bất biến với phép biến đổi như vậy (Mệnh đề~\ref{md:caybatbien}). LR không bất biến vì có phạt L2, nhưng điểm dự đoán chỉ lệch tối đa 0,0002; RF lệch tối đa 0,012 và trung bình 0,0004, không đủ để thay đổi AP.
+
+\section{P2 — Rò rỉ khi điền khuyết}
+
+\paragraph{Kết quả.} $\Dcontam$ nằm trong khoảng $-0{,}0010$ đến $-0{,}0001$, dấu không nhất quán giữa các hạt giống (1–3/5 hạt giống dương). Rò rỉ khi điền khuyết \emph{không} làm điểm “đẹp lên”.
+
+\paragraph{Giải thích.} Khác với P1, dự đoán \emph{có} thay đổi đáng kể: trung bình khoảng 1.113 nhãn bị đổi ở ngưỡng 0,5 với DT, 520 với LR và 207 với RF. Nguyên nhân là mode của \code{Location} và \code{Transaction\_Type} thay đổi giữa $\Ts$ và $\Ts\cup\Vs$, vì các mức của chúng có tần suất gần như bằng nhau, nên dòng khuyết được điền bằng một mức khác. Tuy nhiên, vì dữ liệu không có tín hiệu, việc đổi giá trị điền khuyết chỉ “xáo trộn” điểm một cách ngẫu nhiên mà không làm tăng khả năng xếp hạng. Kết quả này cho thấy dự đoán thay đổi không đồng nghĩa với điểm đánh giá bị thổi phồng.
+
+\section{P3 — Rò rỉ khi dùng SMOTE trước khi chia}
+
+\paragraph{Kết quả.} Đây là kịch bản thổi phồng mạnh nhất của nhóm. Ở tỷ lệ 1:1, AP báo cáo của RF đạt 0,974 và của DT đạt 0,931, trong khi trên $\Hs$ cả hai vẫn ở 0,048–0,052. $\Gap$ lên tới $+0{,}92$. Hiệu ứng nhất quán ở 5/5 hạt giống và tăng theo tỷ lệ cân bằng.
+
+\paragraph{Phân rã nguồn gốc.} Mức tăng đến từ hai nguồn chồng lên nhau.
+
+\emph{(1) Thay đổi tỷ lệ gian lận của tập đánh giá.} $\Vs'$ có thêm điểm gian lận tổng hợp: trung bình 1.870 điểm (1:10) và 36.779 điểm (1:1) được sinh ra, trong đó khoảng 25\% rơi vào $\Vs'$. Tỷ lệ gian lận của $\Vs'$ do đó tăng từ 0,049 lên 0,091 (1:10) và 0,500 (1:1). Vì AP ngẫu nhiên xấp xỉ bằng tỷ lệ gian lận (Mệnh đề~\ref{md:apngaunhien}), riêng điều này đã nâng mốc AP lên 0,09 và 0,50. Ví dụ, AP 0,547 của LR ở tỷ lệ 1:1 thực chất chỉ cao hơn mốc ngẫu nhiên \emph{mới} khoảng 0,05. Vì vậy AP và Precision trên $\Vs'$ không thể so ngang với AP trên $\Vs$.
+
+\emph{(2) Giao thoa qua điểm tổng hợp.} Điểm gian lận tổng hợp được nội suy giữa một giao dịch gian lận và láng giềng của nó. Khi SMOTE chạy trước khi chia, điểm tổng hợp trong $\Vs'$ được sinh từ giao dịch nằm trong $\Ts'$, và ngược lại: khoảng 25\% điểm tổng hợp trong $\Ts'$ có láng giềng gian lận gần nhất thuộc $\Vs$. Mô hình dựa trên vùng lân cận (cây, rừng) nhận ra các điểm này rất dễ.
+
+ROC-AUC không phụ thuộc tỷ lệ gian lận nên tách được nguồn (2) khỏi nguồn (1) (Bảng~\ref{tab:pre_auc}). Ở tỷ lệ 1:1, $\Dcontam$ ROC-AUC là $+0{,}06$ với LR, nhưng $+0{,}41$ với DT và $+0{,}46$ với RF. Trên các dòng $\Vs$ thật ($\DsameV$), hiệu ứng nhỏ hơn nhiều: AP chỉ tăng 0,003 với LR và DT, 0,017–0,036 với RF. Đây là phần “rò rỉ thật” còn lại khi bỏ điểm tổng hợp khỏi tập đánh giá, và RF hưởng lợi nhiều nhất.
+
+\begin{table}[htbp]
+\centering
+\caption{P3 và P6 — ROC-AUC (mốc ngẫu nhiên 0,5).}
+\label{tab:pre_auc}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l l l c c c c c c c c}
+\toprule
+\textbf{KB} & \textbf{Mức} & \textbf{MH} & \textbf{Control@$\Vs$} & \textbf{Contam@$\Vs^{*}$} & $\bm{\Dcontam}$ & $\bm{\DsameV}$ & \textbf{Contam@$\Hs$} & $\bm{\Dclean}$ & $\bm{\Gap}$ & \textbf{\#>0}\\
+\midrule
+\tabinput{tables/pre_auc.tex}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Lưu ý về SMOTE thường.} Trong thử nghiệm sơ bộ với SMOTE thường trên ma trận One-Hot, điểm tổng hợp có giá trị phân số ở các cột One-Hot. Mô hình cây nhận ra “dấu vân tay” này: với RF ở tỷ lệ 1:1, $\DsameV$ AP là khoảng $+0{,}31$ với SMOTE thường so với khoảng $+0{,}04$ với SMOTENC. Báo cáo dùng SMOTENC để tránh phóng đại hiệu ứng; các cột số nguyên của điểm tổng hợp vẫn có giá trị lẻ, đây là hành vi chuẩn của SMOTE.
+
+\paragraph{Chỉ số theo ngưỡng suy biến.} Ở tỷ lệ 1:10, cả ba mô hình đối chứng gần như không dự đoán lớp dương ở ngưỡng 0,5 (F1 = 0), nên F1/Precision/Recall không có ý nghĩa so sánh. Báo cáo ưu tiên AP và ROC-AUC.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{hinh/p_optimism_ap.png}
+\caption{AP của nhánh đối chứng trên $\Vs$, của nhánh bị nhiễm trên tập đánh giá bị nhiễm và trên $\Hs$. Đường đứt: mốc ngẫu nhiên.}
+\label{fig:p_optimism}
+\end{figure}
+
+\section{P6 — Rò rỉ khi chọn đặc trưng có giám sát}
+
+\paragraph{Kết quả.} Hiệu ứng nhỏ: $\Dcontam$ AP là $+0{,}0034$ với LR, $-0{,}0007$ với DT và $+0{,}0003$ với RF; ROC-AUC của LR tăng 0,021. Chỉ LR cho chênh lệch dương ở đa số hạt giống.
+
+\paragraph{Giải thích.} Bộ chọn bị nhiễm thay đổi tập đặc trưng đáng kể: hệ số Jaccard giữa hai tập 10 đặc trưng chỉ từ 0,33 đến 0,82 tùy hạt giống. Bộ chọn bị nhiễm luôn chọn \code{Account\_Age} và \code{Number\_of\_Transactions\_Last\_24H} (5/5 hạt giống), trong khi bộ đối chứng chọn chúng ở 2/5 và 0/5 hạt giống (Hình~\ref{fig:p6}). Hai đặc trưng này tương quan \emph{ngẫu nhiên} với nhãn của $\Vs$; khi dùng nhãn $\Vs$ để chọn, các tương quan ngẫu nhiên đó được “ưu tiên”, nên LR (khai thác trực tiếp quan hệ tuyến tính) được lợi một chút trên chính $\Vs$, còn trên $\Hs$ thì không ($\Dclean \le 0{,}001$).
+
+Hiệu ứng nhỏ hơn nhiều so với tài liệu \cite{ambroise2002,varma2006}. Lý do hợp lý là đề tài có ít đặc trưng (25 cột) và nhiều mẫu (khoảng 10.000 dòng trong $\Vs$), trong khi các nghiên cứu kinh điển ở bối cảnh $p \gg n$; Rosenblatt và cộng sự cũng ghi nhận hiệu ứng mạnh hơn khi mẫu nhỏ \cite{rosenblatt2024}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{hinh/p6_selection_frequency.png}
+\caption{P6: số hạt giống (trên 5) mà mỗi đặc trưng được chọn, ở nhánh đối chứng ($y_\Ts$) và nhánh bị nhiễm ($y_\Ts \cup y_\Vs$).}
+\label{fig:p6}
+\end{figure}
+
+\section{Độ nhạy theo thuật toán}
+
+\begin{itemize}
+\item \textbf{P3:} RF $\geq$ DT $\gg$ LR. Mô hình phi tuyến, cục bộ khai thác được cấu trúc lân cận của điểm SMOTE; ranh giới tuyến tính của LR thì không.
+\item \textbf{P6:} chỉ LR có chênh lệch dương nhất quán, nhưng nhỏ.
+\item \textbf{P1, P2:} không mô hình nào bị ảnh hưởng; DT bất biến hoàn toàn với P1.
+\end{itemize}
+
+\section{Tóm tắt chương}
+
+Rò rỉ \emph{không dùng nhãn} (P1, P2) không làm điểm đánh giá đẹp lên trên bộ dữ liệu này, nhất quán với các benchmark gần đây \cite{sharma2026,roth2026}. Rò rỉ \emph{dùng nhãn} qua điểm tổng hợp (P3) thổi phồng AP tới $+0{,}92$, do hai nguồn: tỷ lệ gian lận của tập đánh giá bị thay đổi và giao thoa qua điểm nội suy. Chọn đặc trưng bằng nhãn $\Vs$ (P6) chỉ tạo hiệu ứng nhỏ ở LR. Trong mọi trường hợp, $\Hs$ phơi bày điểm số ảo: hiệu năng thật không đổi.

@@ -1,0 +1,75 @@
+{
+ "dataset": "data/fraud_detection.csv",
+ "dataset_sha256": "9a009cd6d20720b2faed8a8b4d5eb45d99008d6bc4fc77dd9b5a104166c62b9d",
+ "holdout_seed": 2026,
+ "dev_seeds": [
+  13,
+  37,
+  71,
+  101,
+  131
+ ],
+ "threshold": 0.5,
+ "scenarios": [
+  "D1",
+  "U1",
+  "D3"
+ ],
+ "n_fits": 210,
+ "seconds": 253.5,
+ "params": {
+  "smote_ratios": [
+   0.1,
+   1.0
+  ],
+  "smote_k": 5,
+  "select_k": 10,
+  "f2_levels": [
+   [
+    0.3,
+    0.1
+   ],
+   [
+    0.6,
+    0.05
+   ],
+   [
+    0.9,
+    0.01
+   ]
+  ],
+  "f3_coverages": [
+   0.1,
+   0.3,
+   0.5,
+   0.8
+  ],
+  "f4_sets": {
+   "low-card": [
+    "Transaction_Type",
+    "Device_Used",
+    "Location",
+    "Payment_Method"
+   ],
+   "high-card": [
+    "Transaction_Type",
+    "Device_Used",
+    "Location",
+    "Payment_Method",
+    "User_ID"
+   ]
+  },
+  "d3_q": [
+   0.05,
+   0.1,
+   0.2
+  ]
+ },
+ "versions": {
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "imblearn": "0.14.2"
+ }
+}
