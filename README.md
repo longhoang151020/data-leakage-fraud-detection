@@ -11,6 +11,8 @@ Nghiên cứu thực nghiệm trên bài toán phát hiện giao dịch gian l�
 
 Bắt đầu kiểm chứng từ `04_Kiem_chung/HUONG_DAN_KIEM_CHUNG.md`.
 
+Phân tích khám phá dữ liệu (EDA): xem notebook [`01_eda.ipynb`](04_Kiem_chung/notebooks_goc/01_eda.ipynb) (có sẵn kết quả và hình); các hình EDA dùng trong báo cáo nằm ở [`01_Bao_cao/LaTeX/hinh/`](01_Bao_cao/LaTeX/hinh/).
+
 Tóm tắt khả năng tái lập:
 
 - Chạy lại toàn bộ 585 lần huấn luyện từ đầu cho kết quả **giống hệt** bài nộp ở cả 1.665 dòng kết quả (`doi_chieu_hai_lan_chay.csv`).
